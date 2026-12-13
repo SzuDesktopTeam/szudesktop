@@ -11,6 +11,8 @@ Built for Shenzhen University students. Check your timetable, follow news from 1
 
 ![platforms](https://img.shields.io/badge/Windows%2010%2F11-macOS%2013%2B-4a6fa5?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-52764d?style=flat-square) ![release](https://img.shields.io/github/v/release/SzuDesktopTeam/szudesktop?include_prereleases&style=flat-square&label=release&color=a3485d)
 
+**[Join our first five Windows testers](https://github.com/SzuDesktopTeam/szudesktop/issues/80)** · Try the app for five minutes and tell us where you got stuck. No university account needed.
+
 **[Download for Windows](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe)**　·　**[Portable · no install, just double-click](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe)**　·　[Mac / other downloads](#download)　·　[One-minute video](https://www.bilibili.com/video/BV1wZpA66EVd/)
 
 [简体中文](../README.md) · **English** · [User guide](guide/README.md) · [Architecture decisions](adr/README.md) · [Report a problem](guide/feedback.md)

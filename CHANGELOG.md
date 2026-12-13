@@ -30,6 +30,8 @@
 
 ## beta0.9.16
 
+> **[首批试用招募 · 5 分钟](https://github.com/SzuDesktopTeam/szudesktop/issues/80)**　第一次用荔枝庭院？我们想找 5 位 Windows 用户试试，看看哪一步最容易迷路。无需登录学校账号。[下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe)，试完可以在招募帖留言，或发邮件到 **alakazama@qq.com**。
+
 **上课前看教室，进教室打开这节课的笔记，下课后给没弄懂的那句话约个复习时间。**
 
 - **今日与课表**　首页显示下一节课的时间和教室。七天课表支持手动添加、按周或隔周重复，也能从学校查询结果中选一节核对后加入。可以导出到日历。
