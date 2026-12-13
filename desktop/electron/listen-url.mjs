@@ -50,6 +50,10 @@ export function redactToken(text,token){
   const value=String(text??'');
   return typeof token==='string'&&token?value.split(token).join('<会话凭据>'):value;
 }
+// DOMException 的 message 可能只读。只取展示需要的字段，原始异常留给调用方。
+export function startupFailure(error,token){
+  return {message:redactToken(error?.message??String(error),token),reason:Boolean(error?.reason),retryLater:Boolean(error?.retryLater)};
+}
 // Go 启动失败时向 stderr 写单行“启动失败: <原因>”。只有这种协议行才算原因：
 // panic 栈、flag 用法说明等其他输出的最后一行对用户没有意义，只能作为附加细节。
 export const STARTUP_REASON_MAX=300;

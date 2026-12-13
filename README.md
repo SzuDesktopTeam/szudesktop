@@ -171,7 +171,7 @@ Windows 安装版、便携 EXE 与 Mac 版直接打开学校原页面登录，�
 
 **Windows 10 / 11（64 位）与 macOS 13 起。** Linux 提供校园网命令行。
 
-**beta0.9.16 · 七天课表、课次笔记与全新校园服务界面。** [更新说明与全部附件](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
+**beta0.9.16 · 七天课表、课次笔记、校园服务和设置新界面。** [更新说明与全部附件](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
 
 | 你的电脑 | 选这个 | 打开方式 |
 | :-- | :-- | :-- |

@@ -2,12 +2,12 @@ import {app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Notification, sc
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {startSidecar,startupErrorText} from './sidecar.mjs';
-import {launchUrl,redactToken,workspaceLoader} from './listen-url.mjs';
+import {launchUrl,startupFailure,workspaceLoader} from './listen-url.mjs';
 import {isTrustedSender} from './window-policy.mjs';
 import {readPetSettings,writePetSettings} from './pet-settings.mjs';
 import {APP_USER_MODEL_ID,readDesktopSettings,createLoginItemControl,isQuietStartup,openedAtLogin as openedAtLoginFn,createLoginReopenGuard} from './desktop-settings.mjs';
 import {appPaths,sidecarCommand} from './app-paths.mjs';
-import {smokeMode,createSmokeRecorder,createQuitTrace} from './smoke-report.mjs';
+import {SMOKE_WAIT_SCALE,smokeMode,createSmokeRecorder,createQuitTrace} from './smoke-report.mjs';
 import {createQuitCoordinator} from './quit-coordinator.mjs';
 import {createMainWindow} from './main-window.mjs';
 import {createEngineMonitor} from './engine-monitor.mjs';
@@ -47,7 +47,8 @@ const mainWindow=createMainWindow({BrowserWindow,preload:paths.mainPreload,smoke
   onCommandTimeout:()=>pet.say('这次操作未能确认，请打开应用核对后再试'),
   onRendererGone:()=>void engine.failed('窗口进程意外结束，请重新打开应用'),
   canHideToTray:()=>tray.exists(),onSessionEnd:()=>quit.sessionEnd(),platform:process.platform,activateApp});
-const engine=createEngineMonitor({app,dialog,getMainWindow:()=>mainWindow.get(),isQuitting:quit.isQuitting,activateApp});
+const engine=createEngineMonitor({app,dialog,getMainWindow:()=>mainWindow.get(),isQuitting:quit.isQuitting,activateApp,
+  healthWaitScale:smoke.enabled?SMOKE_WAIT_SCALE:1,recordError:smoke.record});
 const preferences=createDesktopPreferences({Notification,dialog,getUserData:userData,
   applyEffects:current=>{pet.applyPreferences(current);focus.settingsChanged();},
   refreshTray:()=>tray.refresh(),publish:result=>mainWindow.send('szu:desktop-settings',result)});
@@ -155,10 +156,10 @@ else{
   }).catch(async e=>{
     // 报错（例如 loadURL 的失败信息、页面地址）可能带着凭据：写进冒烟报告或错误框之前一律抹掉。
     const token=handle?.token;
-    if(e instanceof Error)e.message=redactToken(e.message,token);
-    if(smoke.enabled)await smoke.writeFailure(e,mainWindow.get(),token);
+    const failure=startupFailure(e,token);
+    if(smoke.enabled)await smoke.writeFailure(failure,mainWindow.get(),token);
     // 后台引擎报告了具体原因（目录不可写等）或启动超时（旧进程仍在退出）时，重装解决不了，不再建议重装。
-    else if(!quit.isQuitting())dialog.showErrorBox('szuDesktop 启动失败',startupErrorText(e,{platform:process.platform}));
+    else if(!quit.isQuitting())dialog.showErrorBox('szuDesktop 启动失败',startupErrorText(failure,{platform:process.platform}));
     app.quit();
   });
   app.on('window-all-closed',()=>app.quit());

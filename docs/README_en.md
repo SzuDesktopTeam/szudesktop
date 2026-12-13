@@ -171,7 +171,7 @@ Router, proxy and VPN setups each get their own diagnostic result and a next ste
 
 **Windows 10 / 11 (64-bit) and macOS 13 or later.** Linux has the campus-network command-line tool.
 
-**beta0.9.16 · Seven-day timetable, linked lecture notes and a new look across campus tools.** [Release notes and downloads](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
+**beta0.9.16 · Seven-day timetable, linked lecture notes and redesigned campus services and settings.** [Release notes and downloads](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
 
 | Your computer | Choose this | To open it |
 | :-- | :-- | :-- |

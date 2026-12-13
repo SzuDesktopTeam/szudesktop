@@ -427,7 +427,7 @@ assert.match(main,/sidecarCommand\(paths,\{smoke:smoke\.enabled,autoConnectCampu
 assert.match(main,/const loginRepair=smoke\.enabled\?null:loginItems\.repair\(\)\.catch\(\(\)=>false\);\s*handle=await startSidecar\([^\n]*\);\s*await loginRepair;/);
 assert.match(main,/await mainWin\.loadURL\(launchUrl\(handle\)\);/);
 assert.match(main,/if\(!isQuietStartup\(process\.argv\)\)mainWin\.show\(\);/);
-assert.match(main,/if\(e instanceof Error\)e\.message=redactToken\(e\.message,token\);\s*if\(smoke\.enabled\)await smoke\.writeFailure\(e,/);
+assert.match(main,/const failure=startupFailure\(e,token\);\s*if\(smoke\.enabled\)await smoke\.writeFailure\(failure,/);
 assert.match(main,/if\(!quit\.isQuitting\(\)\)focus\.start\(\);/);
 // 资源基线的启动阶段从 appReady 起算：记录器在 ready 之前建好、由 main.mjs 交给它 app 的 ready，否则 appReady 一直是 null。
 assert.match(main,/const smoke=createSmokeRecorder\(\{\.\.\.smokeMode\(process\.env\),onReady:callback=>app\.once\('ready',callback\)\}\);/);

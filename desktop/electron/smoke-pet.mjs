@@ -1,4 +1,5 @@
 // Invoked only by the isolated application smoke mode, including the final NSIS package.
+import {SMOKE_WAIT_SCALE} from './smoke-report.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -29,9 +30,8 @@ function evalWithin(win,label,source,ms=15000){
 }
 
 // 慢环境（Apple 芯片上经 Rosetta 跑 x64 包）由冒烟脚本放宽等待；没设置时仍是 6 秒，Windows 冒烟不受影响。
-const WAIT_SCALE=Math.max(1,Number(process.env.SZU_SMOKE_WAIT_SCALE)||1);
 async function until(read, message) {
-  const end=Date.now()+6000*WAIT_SCALE;
+  const end=Date.now()+6000*SMOKE_WAIT_SCALE;
   while(Date.now()<end){if(await read())return;await new Promise(r=>setTimeout(r,50));}
   throw Error(message);
 }
@@ -76,7 +76,7 @@ export function createPetCommands({click,replies,until}){
     if(unfinished)await unfinished();
     const since=replies.length,clickedAt=Date.now();
     click(id);
-    const after=(read,message)=>until(read,message).catch(error=>{error.message+='；'+describePetReplies(replies.slice(since),clickedAt);throw error;});
+    const after=(read,message)=>until(read,message).catch(error=>{throw new Error(error.message+'；'+describePetReplies(replies.slice(since),clickedAt),{cause:error});});
     unfinished=expectReply?()=>after(()=>replies.length>since,`main window did not report the result of ${id}`):null;
     return after;
   };

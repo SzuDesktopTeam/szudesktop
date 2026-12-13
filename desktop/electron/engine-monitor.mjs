@@ -2,7 +2,8 @@
 // 同一次运行只提示一次；退出流程中不再提示。
 export const ENGINE_HEALTH_INTERVAL_MS=5000;
 // activateApp：弹框前把应用带到前台（macOS 上应用在后台时提示框可能被别的窗口挡住）；缺省什么也不做，与 Windows 行为一致。
-export function createEngineMonitor({app,dialog,getMainWindow,isQuitting,activateApp=()=>{},fetch:request=globalThis.fetch,setInterval:repeat=setInterval,clearInterval:cancel=clearInterval}){
+export function createEngineMonitor({app,dialog,getMainWindow,isQuitting,activateApp=()=>{},
+  healthWaitScale=1,recordError=()=>{},fetch:request=globalThis.fetch,setInterval:repeat=setInterval,clearInterval:cancel=clearInterval}){
   let failureShown=false,healthTimer=null;
   async function engineFailed(message){
     if(isQuitting()||failureShown)return;
@@ -25,8 +26,8 @@ export function createEngineMonitor({app,dialog,getMainWindow,isQuitting,activat
     healthTimer=repeat(async()=>{
       if(checking||isQuitting())return;
       checking=true;
-      try{const r=await request(handle.baseUrl+'/api/health',{signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const health=await r.json();if(!health.ok||health.app!=='szuDesktop')throw Error();}
-      catch{void engineFailed('此前已运行的后台服务已停止');}
+      try{const r=await request(handle.baseUrl+'/api/health',{signal:AbortSignal.timeout(2500*healthWaitScale)});if(!r.ok)throw Error();const health=await r.json();if(!health.ok||health.app!=='szuDesktop')throw Error();}
+      catch(error){recordError('复用服务健康检查失败：'+error.name);void engineFailed('此前已运行的后台服务已停止');}
       finally{checking=false;}
     },ENGINE_HEALTH_INTERVAL_MS);
     healthTimer.unref?.();
