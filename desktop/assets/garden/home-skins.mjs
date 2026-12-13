@@ -6,7 +6,19 @@ export const HOME_SKIN_DETAILS={
  terrace:{name:'蓝调晚庭',note:'等一盏灯亮起来',caption:'蓝调晚庭 · 给今天留一盏灯',description:'动画风校园露台，暮色、育苗架、暖窗与灯串'},
 };
 export function homeSkinDetails(id){return HOME_SKIN_DETAILS[id]||HOME_SKIN_DETAILS.pixel}
+export function bindSkinPicker(root){
+ const opened=()=>root.querySelector('.scene-caption .home-skin-picker[open]');
+ root.addEventListener('click',e=>{
+  const picker=opened();
+  if(picker&&(!picker.contains(e.target)||e.target.closest('[data-skin]')))picker.open=false;
+ });
+ root.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const picker=opened();
+  if(picker){picker.open=false;picker.querySelector('summary').focus({preventScroll:true})}
+ });
+}
 export function homeSkinPicker(selected){
  const current=homeSkinDetails(selected);
- return `<details class="home-skin-picker"><summary id="home-skin-summary"><span class="skin-current"><span class="skin-swatch skin-swatch-${selected}" aria-hidden="true"></span><span><small>我的庭院</small><strong>${current.name}</strong></span></span><span class="skin-change">更换环境 <span aria-hidden="true">⌄</span></span></summary><p class="skin-heading">从庭院到书桌，每一扇窗都看向同一个荔园。伙伴和进度都还在这里。</p><div class="skin-choices">${Object.entries(HOME_SKIN_DETAILS).map(([id,skin])=>`<button type="button" data-action="homeSkin" data-skin="${id}" aria-pressed="${selected===id}"><span class="skin-swatch skin-swatch-${id}" aria-hidden="true"></span><span><strong>${skin.name}</strong><small>${skin.note}</small></span></button>`).join('')}</div></details>`;
+ return `<details class="home-skin-picker"><summary id="home-skin-summary" title="更换环境"><span class="skin-current"><span class="skin-swatch skin-swatch-${selected}" aria-hidden="true"></span><span><small>我的庭院</small><strong>${current.name}</strong></span></span><span class="skin-change"><span aria-hidden="true">⌄</span></span></summary><p class="skin-heading">选择校园风景</p><div class="skin-choices">${Object.entries(HOME_SKIN_DETAILS).map(([id,skin])=>`<button type="button" data-action="homeSkin" data-skin="${id}" aria-pressed="${selected===id}"><span class="skin-swatch skin-swatch-${id}" aria-hidden="true"></span><span><strong>${skin.name}</strong><small>${skin.note}</small></span></button>`).join('')}</div></details>`;
 }

@@ -34,7 +34,7 @@ Windows 三种图形版本共用用户目录 `.szunet` 里的庭院和学习记�
 
 ## 下载与校验
 
-所有文件都在 [GitHub 发布页](https://github.com/SzuDesktopTeam/szudesktop/releases)。发布页按版本号列出每一版，选最新的下载即可。
+从 [README 下载区](../../README.md#下载) 选对应系统的文件。需要历史版本或校验文件，请到 [GitHub 发布页](https://github.com/SzuDesktopTeam/szudesktop/releases) 找相同版本号的附件。
 
 | 文件 | 是什么 |
 | :-- | :-- |
@@ -238,7 +238,7 @@ macOS 首次打开需要手动放行一次，按系统版本操作：
 5. **Windows 轻量浏览器版**：下载新版 ZIP 解压，用新的 `szudesktop.exe` 替换旧的即可；单文件下载也是同样处理。数据在用户目录的 `.szunet` 文件夹里，不在程序旁边。
 6. **macOS 版**：把新版拖进「应用程序」替换旧版，再放行一次，见上面的 [macOS 版](#macos-版)。
 
-更新程序会保留存档，仍建议先备份。macOS 的真实设备升级尚未验证。恢复备份的方法见[数据、隐私与安全](data-and-privacy.md)，各版本的验证范围见[开发状态](../STATUS.md#s1-1)。
+新版保存庭院后，旧版无法读取格式 5 的存档。需要回退时，请使用升级前分别导出的庭院和笔记备份。macOS 的真实设备升级尚未验证。恢复备份的方法见[数据、隐私与安全](data-and-privacy.md)，各版本的验证范围见[开发状态](../STATUS.md#s1-1)。
 
 ## 卸载
 

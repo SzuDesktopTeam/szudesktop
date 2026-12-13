@@ -23,12 +23,12 @@ def refuses(fn):
     raise AssertionError("Damaged upgrade evidence was accepted")
 
 
-assert upgrade.BASELINE_VERSION == "beta0.9.14"
+assert upgrade.BASELINE_VERSION == "beta0.9.15"
 assert upgrade.BASELINE_DIGESTS == {
-    "arm64": "b812a048668896a4e5ca769cc7f8f8523d586ea73c0d969f6a75be2372fe8ff8",
-    "x64": "bb49bcc4391b2d9c725adf04336000f730ec7b802f6fb42b23615829314e7c37",
+    "arm64": "2bab7257c55777a6a7c736054d35641f5e0915c368489dc71e2a0f5b1d19e416",
+    "x64": "a257e3e9d93503570e303eb0ed3a11d8f126d49bfc98f94559b968bf9ea8bbaa",
 }
-assert upgrade.baseline_name("x64") == "szuDesktop-0.9.14-mac-x64.dmg"
+assert upgrade.baseline_name("x64") == "szuDesktop-0.9.15-mac-x64.dmg"
 key = upgrade.cache_key()
 with patch.dict(upgrade.BASELINE_DIGESTS, {"x64": "0" * 64}):
     assert upgrade.cache_key() != key, "A changed baseline digest must invalidate the cache"
@@ -102,8 +102,13 @@ with patch.object(upgrade, "call", side_effect=call):
     upgrade.verify_data(None, expected, read_credential, write=True)
     assert state["workspace"]["profile"]["name"].endswith("新版写入")
     assert state["notebook"]["notes"][0]["body"].endswith("Candidate write persisted")
+    state["workspace"]["preferences"].update(noticeSource="auto", studentLevel="undergrad", homeSkin="pixel",
+                                               coursePlan=[], noticeKeywords="")
+    upgrade.verify_data(None, expected, read_credential)
     good = copy.deepcopy(state)
     mutations = [lambda: state["workspace"]["profile"].update(name="lost"),
+                 lambda: state["workspace"]["preferences"].update(noticeKeywords="unexpected"),
+                 lambda: state["workspace"]["preferences"].pop("coursePlan"),
                  lambda: state["workspace"]["todos"].clear(),
                  lambda: state["workspace"]["game"]["pets"][0].update(xp=0),
                  lambda: state["workspace"]["game"]["pets"].clear(),

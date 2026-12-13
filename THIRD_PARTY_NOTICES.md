@@ -50,7 +50,7 @@ Copyright (c) 2014 Gabriele Cirulli。原项目采用 MIT License，完整条款
 
 - xEncode 实现的来源与原始版权声明见上一节。
 - 学校接口的事实性调研参考 MattDong123/tools4szu（https://github.com/MattDong123/tools4szu）。该参考仓库未声明开源许可；本项目按接口事实重新实现，不复制或再分发其代码。
-- 默认发行资源使用项目 SVG、像素角色、CSS 场景、开源字体和生成的校园背景；自 beta0.9.3 起另含上述开源渲染模块和本项目校园三维场景。不捆绑 Stardew Valley、Terraria、Minecraft 的游戏美术或原版游戏字体。游戏名称属于各自权利人，风格参考不表示合作或授权。
+- 默认发行资源使用项目 SVG、像素角色、CSS 场景、开源字体和生成的校园背景及书桌、菜地与各页窗景插画（`desk-garden.webp`、`campus-rooms.webp`）；自 beta0.9.3 起另含上述开源渲染模块和本项目校园三维场景。不捆绑 Stardew Valley、Terraria、Minecraft 的游戏美术或原版游戏字体。游戏名称属于各自权利人，风格参考不表示合作或授权。
 - 实验 VPN 模块不进入默认发行构建；该模块的第三方来源与授权仍待核实，不能视为完成许可核验的发行功能。
 
 这是学生制作的非官方项目，与深圳大学及上述项目或游戏的权利人没有隶属或背书关系。

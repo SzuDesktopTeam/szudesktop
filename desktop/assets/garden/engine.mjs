@@ -4,6 +4,7 @@ import {PET_CONTEXTS,pickPetDialogue} from './pet-dialogue.mjs';
 import {createPuzzle,normalizePuzzle,movePuzzle,restartPuzzle,undoPuzzle} from './puzzle2048.mjs';
 import {createOrders,normalizeOrders,dailyOrders,deliverOrder} from './garden-orders.mjs';
 import {CROPS,PROJECTS,projectStatus,sellableStock,puzzleSupply} from './garden-loop.mjs';
+import {normalizeCoursePlan} from './course-plan.mjs';
 import {normalizeTodoSource} from './todo-source.mjs';
 export {PETS,DEFAULT_PET,AVAILABLE_PETS,petSprite,petViewBox} from './pet-catalog.mjs';
 // 作物表只有一份，定义在 garden-loop.mjs；这里照旧以 CROPS 导出。
@@ -56,11 +57,11 @@ const STAT_KEYS=['harvest','focus','minutes','planted','tasks'];
 // 旧版只认存档格式 2 和 3，读到更高的版本会拒读、进入只读的存档失败页，不会覆盖原文件。
 // 用它而不另加字段，正是因为这些已发布的版本不认识新字段，只会把它和其他新数据一起丢掉。
 // desktop/check-save-compat.mjs 登记了每个版本的键和取值，改了却没加版本号时会失败。
-export const SAVE_SCHEMA=4; // 待办来源回链；旧待办原样升级，不补造来源。
+export const SAVE_SCHEMA=5; // 本地课表和笔记原句。
 // 更新版本写的存档。读成本版本认识的样子再保存，新版本的内容就没了，所以宁可拒读。
 export const saveFromNewerVersion=raw=>!!raw&&typeof raw==='object'&&Number.isInteger(raw.schema)&&raw.schema>SAVE_SCHEMA;
 export function createState(now=Date.now()){
- return {schema:SAVE_SCHEMA,profile:{name:'',college:''},preferences:{theme:'day',homeSkin:'pixel',motion:true,onboarded:false,noticeSource:'auto',studentLevel:'undergrad'},todos:[],courses:[],reminders:[],semester:'',
+ return {schema:SAVE_SCHEMA,profile:{name:'',college:''},preferences:{theme:'day',homeSkin:'pixel',coursePlan:[],noticeKeywords:'',motion:true,onboarded:false,noticeSource:'auto',studentLevel:'undergrad'},todos:[],courses:[],reminders:[],semester:'',
  game:{created:now,last:now,coins:40,food:3,seeds:cropBag({radish:4,strawberry:2}),stock:cropBag(),
  plots:[{crop:'radish',planted:now,ready:now+60000,watered:false},null,null,'locked','locked','locked'],
  pets:AVAILABLE_PETS.map(species=>createPet(species,now)),active:0,puzzle:createPuzzle(now),orders:createOrders(),
@@ -136,10 +137,10 @@ export function normalize(input,now=Date.now()){
  const validAchievements=new Set(achievementList(g).map(item=>item.id));g.achievements=g.achievements.filter(id=>validAchievements.has(id));
 
  s.profile={name:limitedText(s.profile?.name,20),college:limitedText(s.profile?.college,40)};
- s.preferences={theme:s.preferences?.theme==='night'?'night':'day',homeSkin:['pixel','lake','bookshop','terrace'].includes(s.preferences?.homeSkin)?s.preferences.homeSkin:'pixel',motion:s.preferences?.motion!==false,onboarded:s.preferences?.onboarded===true,noticeSource:typeof s.preferences?.noticeSource==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(s.preferences.noticeSource)?s.preferences.noticeSource:'auto',studentLevel:s.preferences?.studentLevel==='graduate'?'graduate':'undergrad'};
+ s.preferences={noticeKeywords:limitedText(textValue(s.preferences?.noticeKeywords).trim(),100),coursePlan:normalizeCoursePlan(s.preferences?.coursePlan),theme:s.preferences?.theme==='night'?'night':'day',homeSkin:['pixel','lake','bookshop','terrace'].includes(s.preferences?.homeSkin)?s.preferences.homeSkin:'pixel',motion:s.preferences?.motion!==false,onboarded:s.preferences?.onboarded===true,noticeSource:typeof s.preferences?.noticeSource==='string'&&/^[a-z][a-z0-9_-]{0,63}$/.test(s.preferences.noticeSource)?s.preferences.noticeSource:'auto',studentLevel:s.preferences?.studentLevel==='graduate'?'graduate':'undergrad'};
  s.todos=(Array.isArray(s.todos)?s.todos:[]).slice(0,500).filter(x=>x&&typeof x.id==='string'&&typeof x.text==='string').map(x=>{const source=normalizeTodoSource(x.source);return {id:x.id.slice(0,60),text:x.text.slice(0,120),done:!!x.done,rewarded:!!x.rewarded,date:validDate(x.date)?x.date:'',createdAt:timeValue(x.createdAt),completedAt:x.done?timeValue(x.completedAt):0,archived:!!x.archived&&!!x.done,...(source?{source}:{})}});
 	s.courses=(Array.isArray(s.courses)?s.courses:[]).slice(0,300).filter(x=>x&&Number.isFinite(x.credit)&&Number.isFinite(x.point)&&x.credit>0&&x.credit<=100&&x.point>=0&&x.point<=5).map(x=>({name:limitedText(x.name,100,'课程')||'课程',credit:x.credit,point:x.point,term:limitedText(x.term,40),code:limitedText(x.code,40),level:['undergrad','graduate'].includes(x.level)?x.level:'',grade:limitedText(x.grade,20),source:limitedText(x.source,30,'手动录入')||'手动录入',included:x.included!==false}));
- s.reminders=(Array.isArray(s.reminders)?s.reminders:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.place==='string'&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start&&x.end-x.start<=86400000).slice(0,50).map(x=>({id:x.id.slice(0,80),place:x.place.slice(0,80),start:x.start,end:x.end}));
+ s.reminders=(Array.isArray(s.reminders)?s.reminders:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.place==='string'&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start&&x.end-x.start<=86400000&&Math.abs(x.start)<8640000000000000-86400000).slice(0,50).map(x=>({id:x.id.slice(0,80),place:x.place.slice(0,80),start:x.start,end:x.end}));
  s.semester=/^\d{4}-\d{2}-\d{2}$/.test(s.semester||'')?s.semester:'';
  const clean={schema:SAVE_SCHEMA,profile:s.profile,preferences:s.preferences,todos:s.todos,courses:s.courses,reminders:s.reminders,semester:s.semester,game:{}};
  for(const k of Object.keys(createState(now).game))clean.game[k]=g[k];

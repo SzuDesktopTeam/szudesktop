@@ -77,6 +77,8 @@ function statusLines(status){
  return [`判区：${zone(status.zone)}`,`外网：${yes(status.internet_ok,'可用','不可用')}`,`校园认证：${auth}`,`确认在线的区域：${onlineZone(status.online_zone)}`,`启动时自动连接：${auto}`];
 }
 function diagLines(diag){
+ if(diag?.attempt==='failed')return ['本次诊断没有完成，请重新运行。'];
+ if(diag?.attempt==='pending')return ['本次诊断仍在进行。'];
  if(!diag)return ['本次打开后还没有运行网络诊断。可以先到「校园网」页点「运行网络诊断」，再回来复制报告。'];
  const lines=[`判区：${zone(diag.zone)}`,`外网：${yes(diag.internet_ok,'可用','不可用')}`,`门户探测：${yes(diag.probed,'已运行','外网正常时不探测门户')}`,
   `教学区门户：${yes(diag.teaching_portal_ok,'可达','不可达')}`,`宿舍区门户：${yes(diag.dorm_portal_ok,'可达','不可达')}`,
@@ -101,6 +103,6 @@ function serviceLines(entries=[]){
 export function diagnosticReport({environment='',status=null,diag=null,services=[]}={}){
  return ['szuDesktop 诊断报告（只含结构：不含账号、卡号、密码、IP、Cookie、ac_id 编号、成绩、课表或公告内容）',environment,
   '','【网络状态】最近一次刷新',...statusLines(status),
-  '','【网络诊断】最近一次',...diagLines(diag),
+  '','【网络诊断】最近一次'+(Number.isFinite(diag?.at)?' · '+new Date(diag.at).toLocaleString('zh-CN'):''),...diagLines(diag),
   '','【学校服务】本次打开后每项最近一次请求：HTTP 状态类别、条数、期望字段是否出现',...serviceLines(services)].join('\n');
 }

@@ -209,7 +209,7 @@ await check('public lookup errors do not prevent the next action',async()=>{
 await check('todo filters refresh the list while retaining adjacent form drafts and focus',()=>{
  for(const page of ['home','study']){
   const f=fixture(),panel={outerHTML:''},draft={value:'还没提交的小事',selectionStart:2,selectionEnd:5},date={value:'2026-10-02'},focusTask={value:'task-1'};
-  Object.assign(f.context,{page,todoView,todoFilter:'open',state:{todos:[{id:'open',text:'待做事项',done:false,date:''},{id:'done',text:'已完成事项',done:true,date:''},{id:'archive',text:'已归档事项',done:true,archived:true,date:''}]},render(){assert.fail('筛选不能重绘整个页面')},renderPetCare(){assert.fail('筛选不能重绘旁边表单')}});
+  Object.assign(f.context,{page,todoView,todoFilter:'open',state:{game:{focus:null},todos:[{id:'open',text:'待做事项',done:false,date:''},{id:'done',text:'已完成事项',done:true,date:''},{id:'archive',text:'已归档事项',done:true,archived:true,date:''}]},render(){assert.fail('筛选不能重绘整个页面')},renderPetCare(){assert.fail('筛选不能重绘旁边表单')}});
   f.context.document.querySelectorAll=selector=>selector==='.todo-state'?[panel]:f.controls;
   f.context.document.activeElement=draft;
   for(const filter of ['done','archive','open']){

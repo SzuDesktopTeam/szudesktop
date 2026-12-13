@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {createCampusUI} from './assets/garden/campus-ui.mjs';
+import {reminderICS} from './assets/garden/campus.mjs';
 import {createBookingUI,bookingSlotsHTML,createVenueRulesUI,createRoomsLoader,venueRulesHTML} from './assets/garden/booking.mjs';
 const panel={innerHTML:''},rulesPanel={innerHTML:''};
 globalThis.document={getElementById:id=>id==='booking-panel'?panel:id==='venue-rules-panel'?rulesPanel:null};
@@ -25,15 +27,20 @@ await check('booking goes directly to school, without a manual session or unfini
  assert.doesNotMatch(ui.card(),/Cookie|F12|booking-cookie|booking-form|booking-connect/);
  assert.equal(calls.length,0);
 });
-await check('availability is an escaped read-only overview, not a false selection step',()=>{
+await check('only available times can be picked for reminders, and school content is escaped',()=>{
  const html=bookingSlotsHTML(day);assert.match(html,/空闲/);assert.match(html,/已预约/);assert.match(html,/&lt;img src=x&gt;/);
- assert.doesNotMatch(html,/<button|aria-pressed|已选中/);assert.match(html,/去学校页面预约/);
+ assert.equal((html.match(/data-action="booking-pick"/g)||[]).length,1);
+ assert.match(html,/data-index="28" aria-pressed="false"/);
+ assert.doesNotMatch(html,/data-index="29"|确认提交|直接预约/);
 });
 await check('query uses public endpoints and changing conditions discards previous slots',async()=>{
  await ui.click('booking-rooms');await ui.click('booking-query');assert.match(ui.card(),/14:00/);
+ assert.match(ui.card(),/去学校页面预约/);
+ assert.equal((ui.card().match(/14:00/g)||[]).length,1);
+ assert.doesNotMatch(ui.card(),/Cookie|F12|booking-cookie|booking-phone|booking-grade|提交|预约成功/);
  ui.change({target:{id:'booking-date',value:'2026-09-22'}});assert.doesNotMatch(ui.card(),/14:00/);assert.match(ui.card(),/条件已更改/);
  await ui.click('booking-query');assert.ok(calls.some(x=>/date=2026-09-22/.test(x)),'应查询当天空位：'+calls.join(' | '));
- assert.ok(calls.every(x=>x==='/api/booking/rooms'||x.startsWith('/api/booking/availability?')||x==='/api/booking/session'),'只应走只读端点：'+calls.join(' | '));
+ assert.ok(calls.every(x=>x==='/api/booking/rooms'||x.startsWith('/api/booking/availability?')),'只应走只读端点：'+calls.join(' | '));
 });
 await check('query failure clears stale availability and keeps official booking reachable',async()=>{
  failure=true;await ui.click('booking-query');assert.doesNotMatch(ui.card(),/14:00/);assert.match(ui.card(),/无法读取学校场地信息/);assert.match(ui.card(),/打开学校预约/);failure=false;
@@ -41,22 +48,69 @@ await check('query failure clears stale availability and keeps official booking 
 await check('empty room list is explicit and still offers the school page',async()=>{
  empty=true;await ui.click('booking-rooms');assert.match(ui.card(),/没有返回可查询的场地/);assert.doesNotMatch(ui.card(),/id="booking-room"/);assert.match(ui.card(),/打开学校预约/);empty=false;
 });
-await check('retired actions stay retired; commit needs a prepared confirmation',async()=>{
+await check('no private booking action is reachable through the local UI',async()=>{
  const before=calls.length;
- for(const action of ['booking-connect','booking-history','booking-slot'])assert.equal(await ui.click(action),false);
+ for(const action of ['booking-connect','booking-history','booking-slot','booking-session','booking-prepare','booking-commit'])assert.equal(await ui.click(action),false);
  assert.equal(calls.length,before);
- // commit 现在是真的动作，但没经过 prepare 核对时不能发出任何请求。
- await ui.click('booking-commit');
- assert.equal(calls.length,before,'没有核对过的提交不能发请求');
 });
-// —— 场地与琴房规则速查（用学校已经返回、此前被丢掉的字段）——
+await check('picked times require a separate, explicit reminder action and stay in Shenzhen time',async()=>{
+ const date='2099-09-21',future={...day,date,slots:[
+  {index:42,start:'21:00',end:'21:30',state:'available'},
+  {index:43,start:'21:30',end:'22:00',state:'occupied'},
+  {index:44,start:'22:00',end:'22:30',state:'available'},
+  {index:45,start:'22:30',end:'23:00',state:'available'},
+  {index:46,start:'23:00',end:'23:30',state:'available'},
+  {index:47,start:'23:30',end:'24:00',state:'available'}]};
+ const paths=[];
+ let state={reminders:[]},saved=0,failed=false,blocked=false;
+ const view=createCampusUI({getState:()=>state,workspaceUnavailable:()=>blocked,commit:async next=>{
+  if(failed)throw Error('未能保存');state=next;saved++;
+ },toast:()=>{},api:async path=>{
+  paths.push(path);
+  if(path==='/api/booking/rooms')return {rooms,today:date};
+  if(path.startsWith('/api/booking/availability?'))return future;
+  assert.fail(path);
+ }});
+ const pick=index=>view.click('booking-pick',{dataset:{index}});
+ const html=()=>view.services('spaces');
+ await view.click('booking-rooms');await view.click('booking-query');
+ await pick(43);assert.doesNotMatch(html(),/booking-remind/);
+ await pick(47);await pick(46);
+ assert.match(html(),/23:00–24:00/);assert.match(html(),/已在学校约好，保存本机提醒/);
+ await assert.rejects(()=>pick(42),/连续时段/);
+ blocked=true;assert.doesNotMatch(html(),/booking-remind/);
+ await view.click('booking-remind');blocked=false;
+ assert.equal(saved,0);
+ failed=true;await assert.rejects(()=>view.click('booking-remind'),/未能保存/);
+ assert.match(html(),/23:00–24:00/);failed=false;
+ await view.click('booking-remind');
+ assert.equal(saved,1);assert.equal(state.reminders.length,1);
+ const [item]=state.reminders;
+ assert.equal(item.place,future.room.name);
+ assert.match(reminderICS(item),/DTSTART:20990921T150000Z/);
+ assert.match(reminderICS(item),/DTEND:20990921T160000Z/);
+ assert.match(html(),/已保存本机提醒/);assert.match(html(),/导出日历/);
+ assert.doesNotMatch(html(),/booking-remind|预约成功|直接预约|Cookie/);
+ await pick(46);await pick(47);await assert.rejects(()=>view.click('booking-remind'),/已添加/);
+ await view.click('booking-query');
+ assert.doesNotMatch(html(),/booking-remind|aria-pressed="true"/);
+ await pick(44);
+ await view.change({target:{id:'booking-date',value:'2099-09-22'}});
+ assert.doesNotMatch(html(),/booking-remind|aria-pressed="true"/);
+ await view.change({target:{id:'booking-date',value:date}});
+ await view.click('booking-query');await pick(45);
+ await view.change({target:{id:'booking-room',value:'2'}});
+ assert.doesNotMatch(html(),/booking-remind|aria-pressed="true"/);
+ await view.click('booking-remind');assert.equal(saved,1);
+ assert.deepEqual(paths,['/api/booking/rooms',...Array(3).fill('/api/booking/availability?room=1&date='+date)]);
+});
 await check('rules card groups rooms by venue type from the same public endpoint',async()=>{
  await rules.click('booking-rules');
  const html=rules.card();
  assert.match(html,/场地与琴房规则速查/);
  for(const t of ['共享琴房','面试间','会议室','洽谈小组'])assert.match(html,new RegExp(t));
  assert.match(html,/4 个场地/);
- assert.ok(calls.every(x=>x==='/api/booking/rooms'||x.startsWith('/api/booking/availability?')||x==='/api/booking/session'),'只能用公开只读端点');
+ assert.ok(calls.every(x=>x==='/api/booking/rooms'||x.startsWith('/api/booking/availability?')),'只能用公开只读端点');
 });
 await check('school announcement is plain text and shown once, not once per venue',()=>{
  const html=rules.card();

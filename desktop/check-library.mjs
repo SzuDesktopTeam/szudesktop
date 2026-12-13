@@ -20,6 +20,14 @@ try{
   const ui=createLibraryUI({api:async()=>{throw Error('学校暂时连不上')}});
   await ui.click('library-search');
   assert.match(panel.innerHTML,/value="量子力学"/);assert.match(panel.innerHTML,/学校暂时连不上/);
+  assert.match(panel.innerHTML,/图书馆原页/);
+ });
+ await check('empty pages keep the OPAC link, and page two can return to page one',async()=>{
+  const ui=createLibraryUI({api:async url=>url.endsWith('page=1')?{page:1,items:Array(20).fill({title:'测试页'})}:{page:2,items:[]}});
+  input.value='书';await ui.click('library-search');await ui.click('library-next');
+  assert.match(panel.innerHTML,/图书馆原页/);assert.match(panel.innerHTML,/data-action="library-prev">/);
+  assert.match(panel.innerHTML,/data-action="library-next" disabled/);
+  await ui.click('library-prev');assert.match(panel.innerHTML,/第 1 页/);assert.match(panel.innerHTML,/测试页/);
  });
  await check('page navigation requests the next page instead of hiding results after the first twenty',async()=>{
   const calls=[];
@@ -75,6 +83,19 @@ try{
   await ui.click('library-copies',button);
   assert.ok(box.innerHTML.includes('&lt;img'));assert.ok(box.innerHTML.includes('&lt;script&gt;'));
   assert.doesNotMatch(box.innerHTML,/<img|<script|data-tone="success"/);
+ });
+ await check('a holding copies a plain-text shelf slip for that copy only and reports clipboard failure',async()=>{
+  const writes=[],clipboard={writeText:async value=>{writes.push(value)}};
+  const ui=createLibraryUI({clipboard,api:async()=>({title:'操作系统',copies:[{location:'南馆三楼',call_no:'TP316',status:'在架'},{location:'北馆',call_no:'TP316-2'}]})});
+  const box={hidden:true,dataset:{}};
+  await ui.click('library-copies',{dataset:{ctrl:'123'},parentElement:{querySelector:()=>box}});
+  assert.equal(box.innerHTML.match(/data-action="library-copy"/g)?.length,2);
+  const slip=box.innerHTML.match(/data-slip="([^"]+)"/)[1];
+  const button={dataset:{slip}};
+  await ui.click('library-copy',button);
+  assert.deepEqual(writes,['操作系统\n南馆三楼\n索书号 TP316\n在架']);assert.match(button.textContent,/已复制/);
+  clipboard.writeText=async()=>{throw Error('denied')};
+  await ui.click('library-copy',button);assert.match(button.textContent,/手动复制/);
  });
  console.log(`${count} library checks passed`);
 }finally{globalThis.document=previous}

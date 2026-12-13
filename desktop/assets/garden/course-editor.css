@@ -1,0 +1,64 @@
+.course-editor {
+ width:min(492px,calc(100vw - 28px)); max-width:none; max-height:calc(100dvh - 32px);
+ overflow:auto; overscroll-behavior:contain; padding:clamp(14px,4vw,23px);
+ color:var(--ink); background:var(--paper); border:2px solid var(--world-wood-dark);
+ box-shadow:0 4px var(--world-wood-dark),inset 0 0 0 4px var(--world-desk);
+}
+.course-editor::backdrop { background:#172e2980; }
+.course-editor form { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
+.course-editor .plan-top,.course-editor .plan-row {
+ display:flex; justify-content:space-between; align-items:center; gap:10px;
+ border-bottom:1px solid var(--line); padding:0 0 12px;
+}
+.course-editor h2 { display:flex; align-items:center; gap:9px; font:20px/1.4 var(--pixel); color:var(--world-ink); }
+.course-editor h2,.course-editor p,.course-editor label,.course-editor form .actions { margin:0; }
+.course-editor .plan-top .quiet { font-size:14px; color:var(--world-accent); }
+.course-editor .plan-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.course-editor label { color:var(--ink); font-size:14px; }
+.course-editor label :is(input,select) { display:block; margin:4px 0 0; min-height:42px; padding:9px; }
+.course-editor .plan-origin { white-space:pre-line; overflow-wrap:anywhere; padding:9px 13px; background:var(--world-soft); color:var(--world-ink); font-size:14px; }
+.course-editor .plan-error { font-size:14px; color:var(--error); }
+.course-editor .plan-error:empty,.course-editor [hidden] { display:none; }
+.course-editor small { font-size:13px; color:var(--muted); }
+.course-editor .plan-list { margin:14px 0; }
+.course-editor .plan-row { margin-bottom:10px; }
+.course-editor .plan-row>div { overflow-wrap:anywhere; min-width:0; }
+.course-editor .plan-row button { flex-shrink:0; }
+.course-editor .plan-row p { font-size:14px; }
+.course-editor .plan-row strong { font-size:16px; color:var(--world-ink); }
+#school-timetable-card .card-head { flex-wrap:wrap; }
+#school-timetable-card .card-head .actions { margin:0; }
+#school-timetable-card [data-action="school-plan-use"] { margin-top:10px; color:var(--world-accent); font-size:14px; }
+@media(max-width:450px){
+ .course-editor .plan-pair:not(.plan-time) { grid-template-columns:minmax(0,1fr); }
+ .course-editor button { min-height:42px; }
+ .course-editor .plan-pair { gap:8px; }
+ .course-editor form { gap:10px; }
+}
+
+.plan-agenda .card-head {
+ min-height:84px;padding:16px 20px;margin:0 0 10px;border:0;border-radius:13px;
+ background:linear-gradient(90deg,#e6f5ee 14%,transparent 68%),url(lake-sky.svg) right top/83% auto no-repeat,linear-gradient(#99d9ee,#d9f3ed);
+}
+.plan-agenda .card-head h2 {align-self:center}
+.plan-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:15px 0}
+.plan-week button {display:flex;flex-direction:column;position:relative;gap:2px;min-width:0;padding:6px 0 13px;background:transparent;color:var(--world-muted);font:13px/1.4 var(--body);border:0;box-shadow:none}
+.plan-week b {font:650 17px/1.3 var(--body);color:var(--world-ink);font-variant-numeric:tabular-nums}
+.plan-week i {position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--world-accent)}
+.plan-week button:is(:hover,[aria-current]) {color:var(--world-accent);background:var(--world-soft)}
+.plan-week button[aria-pressed=true] {background:var(--world-accent);color:white}
+.plan-week [aria-pressed=true] b {color:inherit}
+.plan-week [aria-pressed=true] i {background:white}
+.plan-caption {display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--world-muted);font-size:13px}
+.plan-caption button.quiet {min-height:24px;padding:0 4px;font-size:13px;color:var(--world-accent)}
+.plan-upcoming {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--world-line)}
+.plan-upcoming time {background:var(--world-soft);color:var(--world-accent);padding:7px 9px;border-radius:10px;min-width:70px;text-align:center;font-size:13px}
+.plan-upcoming time b,.plan-upcoming small {display:block}
+.plan-upcoming time b {font:650 18px/1.35 var(--body);font-variant-numeric:tabular-nums}
+.plan-upcoming strong {font-size:17px;overflow-wrap:anywhere}
+.plan-upcoming small {overflow-wrap:anywhere;line-height:1.45}
+.plan-agenda .actions {margin-top:18px}
+@media(max-width:480px){
+ .plan-upcoming {grid-template-columns:auto minmax(0,1fr);gap:4px 9px}
+ .plan-upcoming button {grid-column:2;justify-self:start;padding-left:0}
+}

@@ -1,4 +1,5 @@
 import {esc} from './html.mjs';
+import {pixelIcon} from './pixel.mjs';
 
 // Electricity has its own anonymous intranet connection. Never import the
 // teaching-system session or persist room readings into the garden save.
@@ -17,13 +18,13 @@ export function createElectricityUI({api}){
  }
  function content(){
   const busy=menuBusy||queryBusy;
-  return `<div class="card-head"><h2>宿舍电量</h2><span class="badge" data-tone="info">只读查询 · kWh</span></div><p>查看自己宿舍的剩余电量和电表记录。需要能直连学校电量系统的校园网络。</p>
-  <details${checked&&!configured?' open':''}><summary>${configured?'更换本机电量入口':'首次设置本机电量入口'}</summary><p class="muted">从学校官方电量查询页复制完整地址，只保存在这台电脑的独立设置里。这里不需要教务账号或密码。</p>${field('electricity-entry','学校电量查询入口',entry,'url','autocomplete="off" placeholder="学校电量查询页的完整网址"')}<div class="actions"><button type="button" data-action="electricity-save"${busy?' disabled':''}>保存本机入口</button></div></details>
-  <div class="actions"><button type="button" data-action="electricity-options"${busy?' disabled':''}>${campuses.length?'刷新校区与楼栋':'读取校区与楼栋'}</button></div>
+  return `<div class="card-head"><h2 class="icon-heading">${pixelIcon('i-lantern','heading-icon')}宿舍电量</h2><span class="badge" data-tone="info">只读查询 · kWh</span></div><p>请连接校园网，查看自己宿舍的剩余电量和电表记录。</p>
+  <details${checked&&!configured?' open':''}><summary>${configured?'更换本机电量入口':message||'首次设置本机电量入口'}</summary><p class="muted">复制学校电量查询页的完整网址。地址仅保存在本机，无需教务账号。</p><div class="entry-address">${field('electricity-entry','学校电量查询入口',entry,'url','autocomplete="off" placeholder="学校电量查询页的完整网址"')}<div class="actions"><button type="button" class="primary" data-action="electricity-save"${busy?' disabled':''}>保存本机入口</button></div></div></details>
+  ${configured||error?`<div class="actions"><button type="button" data-action="electricity-options"${busy?' disabled':''}>${campuses.length?'刷新校区与楼栋':'读取校区与楼栋'}</button></div>`:''}
   ${configured?`<div class="grid">${campuses.length&&!manual?`<div><label for="electricity-client">校区</label><select id="electricity-client">${choices(campuses,client)}</select></div><div><label for="electricity-building">楼栋</label><select id="electricity-building"><option value="">请选择楼栋</option>${choices(buildings,building)}</select></div>`:`${field('electricity-manual-client','校区值（学校页面的 client）',client,'text','maxlength="80"')}${field('electricity-manual-building','楼栋值（学校页面的 roomId）',building,'text','maxlength="20" inputmode="numeric"')}`}${field('electricity-room','自己的宿舍房号',room,'text','maxlength="40" autocomplete="off"')}${field('electricity-from','开始日期',from,'date')}${field('electricity-to','结束日期',to,'date')}</div>${manual?'<p class="muted">菜单暂时无法读取时，可从学校查询页的参数中填写校区值与楼栋值。它们不是校区名称或房号。</p>':''}<div class="actions"><button type="button" class="primary" data-action="electricity-query"${busy?' disabled':''}>查询电量</button></div>`:''}
-  <div id="electricity-status">${statusHTML()}</div>${readings()}<p class="muted">数值单位为 kWh（度），不是人民币余额。这里只查电量，充值请使用学校官方渠道。</p>`;
+  <div id="electricity-status">${statusHTML()}</div>${readings()}<p class="muted">电量以度（kWh）计，充值请用学校官方渠道。</p>`;
  }
- function statusHTML(){return `${menuBusy||queryBusy?'<p role="status">正在读取学校电量系统…</p>':''}${error?`<p role="status" class="notice error">${esc(error)}</p>`:''}${message?`<p role="status" class="notice">${esc(message)}</p>`:''}`}
+ function statusHTML(){return `${menuBusy||queryBusy?'<p role="status">正在读取学校电量系统…</p>':''}${error?`<p role="status" class="notice error">${esc(error)}</p>`:''}${configured&&message?`<p role="status" class="notice">${esc(message)}</p>`:''}`}
  function section(){return `<section class="card" id="electricity-panel">${content()}</section>`}
  function paint(){const el=globalThis.document?.getElementById('electricity-panel');if(el)el.innerHTML=content()}
  function invalidateQuery(){generation++;queryBusy=false;result=null;error='';message=''}
@@ -33,7 +34,7 @@ export function createElectricityUI({api}){
   const requested=selected||client,changed=!!requested&&requested!==client;
   invalidateMenu();if(changed){client=requested;buildings=[];building=''}const gen=menuGeneration;menuBusy=true;paint();
   try{
-   if(!configured){const saved=await settings(gen);if(gen!==menuGeneration)return;if(!saved){message='请先设置这台电脑使用的学校电量查询入口';return}}
+   if(!configured){const saved=await settings(gen);if(gen!==menuGeneration)return;if(!saved){message='请先设置学校电量查询入口';return}}
    const out=await api('/api/electricity/options'+(requested?'?client='+encodeURIComponent(requested):''));
    if(gen!==menuGeneration)return;
    const previousBuilding=client===out.client?building:'';

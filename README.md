@@ -2,20 +2,38 @@
 
 # szuDesktop · 荔枝庭院
 
-**校园网连不上，一次定位卡在哪一段。学院通知、馆藏位置、校历课表，一屏看完。**
+**上课前找教室，课上记笔记，课后复习。连不上校园网，也能从这里查原因。**
 
-给深大同学的一个桌面窗口：连网与排查、17 个学院的通知正文与附件、图书馆索书号与在架状态、课程笔记与专注，收在同一处。<br>
-**个人数据只留在这台电脑**：没有账号、没有服务器、没有统计埋点；源码公开可查，MIT。
+给深大同学的桌面工具。查课表、关注 17 个学院的通知、找馆藏、看自习空间空位，打开就能用。<br>
+**无需另注册账号，没有统计埋点。** 笔记、待办和庭院存在本机，个人查询需要本人学校权限。
 
 *专注攒下的荔枝币可以种菜、照料一位像素伙伴，把湖畔庭院慢慢建起来。*
 
 ![platforms](https://img.shields.io/badge/Windows%2010%2F11-macOS%2013%2B%20preview-4a6fa5?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-52764d?style=flat-square) ![release](https://img.shields.io/github/v/release/SzuDesktopTeam/szudesktop?include_prereleases&style=flat-square&label=release&color=a3485d)
 
-**[下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-Setup-0.9.15.exe)**　·　**[便携版 · 不用安装，双击就能用](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-portable.exe)**　·　[Mac / 其他下载](#下载)　·　[一分钟视频](https://www.bilibili.com/video/BV1wZpA66EVd/)
+> 以下 beta0.9.16 链接待构建完成后生效。[下载上一版](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.15)
+
+**[下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe)**　·　**[便携版 · 不用安装，双击就能用](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe)**　·　[Mac / 其他下载](#下载)　·　[一分钟视频](https://www.bilibili.com/video/BV1wZpA66EVd/)
 
 **简体中文** · [English](docs/README_en.md) · [使用指南](docs/guide/README.md) · [架构决策](docs/adr/README.md) · [反馈问题](docs/guide/feedback.md)
 
 </div>
+
+## 下一节课，打开就能记
+
+> **升级前**，请先到「设置 → 存档与隐私」分别备份庭院和课程笔记。新版保存后的庭院存档无法直接用旧版打开。
+
+![文山湖全景旁显示下一节课的时间和教室，下方可以续写笔记、查看庭院](docs/readme-home.png)
+
+**9:45，去哪里上课？** 「今日」把下一节课放在文山湖边。10:00 的线性代数在汇文楼 H3-201，点「打开课堂笔记」就能记，课间再点还是同一页。
+
+**周五下午有空吗？** 在[本机课表](docs/preview-week.png)点周五，就能看这天还有哪些课。可以自己排课，也能从学校课表选课，核对日期和时间后存到本机。
+
+**下课时还有一句没听懂？** 在[课堂笔记](docs/readme-notes.png)里选中它，点「选中 → 复习」。明天从首页回到原句，专注 25 分钟后再选「弄懂了」或「明天再看」。[看看夜里的文山湖](docs/preview-today-night.png)
+
+还可以在本机关注「奖学金」等公告关键词，复制馆藏位置和索书号。社区场地选好时段后，仍需本人在学校原页提交，约好后可把时间保存为本机提醒。
+
+[查看开发与验收进度](docs/STATUS.md#s86) · [存档和隐私](docs/guide/data-and-privacy.md)
 
 ## 装上之后，可以做什么？
 
@@ -28,9 +46,9 @@
 
 **免费、开源，无广告、无充值。** 笔记、待办、专注和庭院离线可用，无需学校账号；公告与馆藏联网即可查；个人业务由本人学校权限授权，安装版直接打开学校页面登录，不用复制 Cookie。[安全与隐私](#安全与隐私)写了数据怎么存、请求发到哪里。
 
-![首页真实界面：笔记、专注和六个校园工具入口集中在一页](docs/readme-home.png)
+![在校园服务查看社区空间、自习提醒和场地规则](docs/readme-services.png)
 
-*首页可以直接搜「查书」「公告」「GPA」找工具，也能接着写上次的笔记。*
+*「校园服务」里先看空位和场地规则。在学校页面约好，再把时间存成自习提醒。*
 
 [学校公告](#学校公告找到自己学院的通知) · [课表与成绩](#学业课表校历培养方案与绩点) · [图书馆](#图书馆查到书也查到去哪里拿) · [场地与电量](#校园生活场地时段预约与宿舍电量) · [课程笔记](#课程笔记从课堂记录到复习计划) · [桌宠与庭院](#桌宠与庭院学习之后有一点看得见的变化)
 
@@ -69,9 +87,9 @@ Windows 安装版、便携 EXE 与 Mac 版直接打开学校原页面登录，�
 
 输入书名、作者或主题 → 查看书目 → 展开「查看馆藏」，得到每册书的**馆藏位置、索书号和在架状态**。检索支持翻页，也保留学校书目原页，实际借阅以馆方记录为准。
 
-![真实馆藏查询：书目列表下展开馆藏位置、索书号和可供出借状态](docs/readme-campus.png)
+![图书馆检索示例，展开馆藏可以查看位置、索书号和借阅状态](docs/readme-campus.png)
 
-*上图是实际查询得到的书目和馆藏信息。查到书之后，可以带着位置与索书号去找它。*
+*图中为示例数据。出发前点「复制找书信息」，带着位置和索书号去找书，借阅状态以图书馆为准。*
 
 个人借阅记录、知网和万方在学校或数据库原页面打开；访问权限以学校和数据库的实际授权为准。[图书馆使用说明 →](docs/guide/campus.md)
 
@@ -91,13 +109,13 @@ Windows 安装版、便携 EXE 与 Mac 版直接打开学校原页面登录，�
 
 **每门课一本书架。上课先记下来，下课把没弄懂的地方变成一件待办。**
 
-![课程笔记真实界面：左侧课程书架，中间示例笔记，右侧页面大纲](docs/readme-notes.png)
+![课堂笔记左侧是课程书架，中间是笔记列表，右侧是带大纲的书写区](docs/readme-notes.png)
 
-*示例：给「线性代数」建一页课堂记录，用大纲定位「特征值与特征向量」，再把需要复习的内容加入待办。截图中的课程与笔记均为演示内容。*
+*示例课程「线性代数」。选中笔记里还没弄懂的那句话，安排明天再看。*
 
 1. **记录**：手动建课程或主题，用课堂记录、阅读／组会模板开篇；Markdown 书写、排版阅读和本页大纲都在同一个窗口。
 2. **找回**：按标题和正文搜索；首页能继续最近写的那一页。自动保存到本机，误删可从回收站恢复，支持 Markdown / TXT 导入、单页导出与整本备份。
-3. **去做**：选中一句话加入待办，设日期；点「返回笔记」找回原来的课堂上下文，改名或移动课程也能找回。关联待办开始 5 / 25 / 45 分钟或自定时长的专注，完成后自己确认任务。
+3. **复习**　选中一句话，点「选中 → 复习」并设置日期。到期从首页回到原句，改名或移动课程后仍能找到笔记。可以专注 5、25、45 分钟或自定时长。
 
 **想和同学一起写？** 每门课可以绑定一份飞书 Docx 或 Wiki 文档，打开飞书原页共同编辑。自行安装、配置并授权 `lark-cli` 后，还能只读导入一份本机副本；本机副本不做双向同步，笔记始终留在自己电脑上。
 
@@ -133,6 +151,8 @@ Windows 安装版、便携 EXE 与 Mac 版直接打开学校原页面登录，�
 
 ### 四种校园风景，换一个学习环境
 
+![在设置中对照四种校园风景，调整昵称、学院和庭院光线](docs/readme-settings.png)
+
 默认像素庭院之外，还有**荔湖晴昼、雨后书屋、蓝调晚庭**三套三渲二风景。它们使用实际三维场景渲染；换环境不会重置笔记、伙伴或农田。
 
 ![雨后书屋三渲二场景：书架、自行车、长椅与树影](docs/readme-scene-bookshop.jpg)
@@ -151,14 +171,14 @@ Windows 安装版、便携 EXE 与 Mac 版直接打开学校原页面登录，�
 
 **Windows 10 / 11（64 位）与 macOS 13 起。** Linux 提供校园网命令行。
 
-**beta0.9.15 · 校园网诊断进入仓库首屏与应用首页第一位，产品表达与架构收口。** [查看本版更新与全部附件](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.15)。学校业务的接入范围见下文。
+**beta0.9.16 · 七天课表、课次笔记与全新校园服务界面。** [更新说明与全部附件](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
 
 | 你的电脑 | 选这个 | 打开方式 |
 | :-- | :-- | :-- |
-| **Windows · 推荐** | [下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-Setup-0.9.15.exe) | 按提示安装，自带窗口、桌面伙伴与托盘 |
-| Windows · 免安装 | [下载便携 EXE](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-portable.exe) | 双击运行；本机记录与安装版共用 |
-| **Mac · Apple 芯片** | [下载 arm64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-mac-arm64.dmg) | 打开后拖入「应用程序」 |
-| **Mac · Intel** | [下载 x64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-mac-x64.dmg) | 打开后拖入「应用程序」 |
+| **Windows · 推荐** | [下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe) | 按提示安装，自带窗口、桌面伙伴与托盘 |
+| Windows · 免安装 | [下载便携 EXE](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe) | 双击运行；本机记录与安装版共用 |
+| **Mac · Apple 芯片** | [下载 arm64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-mac-arm64.dmg) | 打开后拖入「应用程序」 |
+| **Mac · Intel** | [下载 x64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-mac-x64.dmg) | 打开后拖入「应用程序」 |
 
 Mac 不确定选哪个：看「苹果菜单 → 关于本机」里的芯片或处理器。电脑上不用另装开发环境；旧的浏览器便携版与命令行版见[安装指南](docs/guide/install.md)。
 
@@ -194,7 +214,7 @@ Mac 不确定选哪个：看「苹果菜单 → 关于本机」里的芯片或�
 
 **公告、馆藏、课程笔记、待办、专注和庭院开箱即用，不需要学校账号。** 个人业务按学校统一身份认证授权，安装版直接打开学校页面登录，不用复制 Cookie。
 
-- **学校业务**：个人课表与在线成绩、全校课表与培养方案、宿舍电量、场地时段与预约、学院琴房，都在应用内按权限读取；场地预约先重新核对空位、再由本人确认提交。学业完成、讲座记录、个人借阅、知网与万方在学校原页查看。写操作的边界见 [ADR 0006](docs/adr/0006-write-operations-boundary.md)。
+- **学校业务**：个人课表与在线成绩、全校课表与培养方案、宿舍电量、场地空位、学院琴房，都在应用内按权限读取。社区空间由本人在学校原页预约。体育场馆会先重新核对空位，再由本人确认提交。学业完成、讲座记录、个人借阅、知网与万方在学校原页查看。写操作的边界见 [ADR 0006](docs/adr/0006-write-operations-boundary.md)。
 - **数据归自己**：庭院与待办、课程笔记分开备份，飞书文档只读导入一份本机副本；记录留在这台电脑，换设备靠自己导出导入。
 - **平台**：Windows 10 / 11、macOS 13+，Linux 提供校园网命令行 `szunet`。
 

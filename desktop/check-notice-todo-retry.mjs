@@ -1,3 +1,4 @@
+import {scheduleTask} from './assets/garden/study-flow.mjs';
 import {createSection} from './source-sections.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,12 +8,12 @@ import {createWorkspaceCommit} from './assets/garden/workspace-commit.mjs';
 
 const source=readFileSync(new URL('./assets/garden/app.mjs',import.meta.url),'utf8');
 const section=createSection(source);
-const code=section('async function notebookLearningAction(','const desktopUI=')+'\n'+section('async function saveNoticeTodo(','const todoComposer=');
+const code=section('async function notebookLearningAction(','const desktopUI=')+'\n'+section('async function saveLinkedTodo(','const todoComposer=');
 const action={type:'todoAdd',id:'notice-fixed-id',text:'报名讲座',date:'2026-10-29',source:{type:'notice',title:'讲座通知',url:'https://law.szu.edu.cn/info/100/101.htm'}};
 const clone=value=>structuredClone(value);
 function fixture(){
  let server={data:createState(),revision:1},loseReply=true,failure=null,writes=0;
- const context=vm.createContext({state:clone(server.data),revision:1,busy:false,act,paintCompanionDialog(){},clocks(){},reactPet(){}});
+ const context=vm.createContext({state:clone(server.data),revision:1,busy:false,act,scheduleTask,paintCompanionDialog(){},clocks(){},reactPet(){}});
  context.commit=createWorkspaceCommit({normalize,read:()=>({revision:context.revision}),setRevision:r=>context.revision=r,setState:s=>context.state=s,paint(){},byId(){},api:async(_path,body)=>{
   if(failure)throw failure;if(!body)return clone(server);
   if(body.revision!==server.revision)throw Object.assign(Error('revision conflict'),{code:409});
@@ -21,7 +22,7 @@ function fixture(){
   return {revision:server.revision};
  }});
  vm.runInContext(code,context);
- return {save:value=>context.saveNoticeTodo(value),server:()=>server,local:()=>context.state,writes:()=>writes,fail:error=>failure=error};
+ return {save:value=>context.saveLinkedTodo(value),server:()=>server,local:()=>context.state,writes:()=>writes,fail:error=>failure=error};
 }
 {
  const h=fixture();await assert.rejects(h.save(action),/response connection lost/);

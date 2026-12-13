@@ -45,14 +45,14 @@ EXPECTED_LOCALES = ["en-US.pak", "zh-CN.pak"]
 # bumps internal/version/VERSION to the next version, or after that bump has
 # landed: main() requires the candidate to differ from the baseline, so moving
 # the baseline first fails every PR and main build.
-BASELINE_VERSION = "beta0.9.14"
-# Checked against the beta0.9.14 tag: desktop/electron/package-lock.json
+BASELINE_VERSION = "beta0.9.15"
+# Checked against the beta0.9.15 tag: desktop/electron/package-lock.json
 # pins electron 45.1.0, and the release asset digest reported by GitHub for
-# szuDesktop-Setup-0.9.14.exe equals this SHA-256.
+# szuDesktop-Setup-0.9.15.exe equals this SHA-256.
 BASELINE_ELECTRON = "45.1.0"
-BASELINE_SHA256 = "e92019e685eda2acfec6b9b90a1954be4617e951985752218368ea6407b2a7bf"
+BASELINE_SHA256 = "52fdd348430b47ee0e088009252f79efe16cc2d6dccbeea6a3df9b5fd69feb32"
 BASELINE_INSTALLER = "szuDesktop-Setup-" + re.sub(r"^(?:beta|v)", "", BASELINE_VERSION) + ".exe"
-# A fresh beta0.9.14 save carries exactly these companions, in this order (its
+# A fresh beta0.9.15 save carries exactly these companions, in this order (its
 # pet-catalog.mjs AVAILABLE_PETS, same five as beta0.9.3); the turtle
 # is retired to the "old friends" of saves that already had it.
 BASELINE_COMPANIONS = ["libao", "chestnut", "egret", "pingu", "skipper"]
@@ -519,7 +519,7 @@ def assert_user_data(data, expected):
     # The baseline fixture remains a real old-format save. Only documented new
     # defaults may be added; every original field and its value must survive.
     expected_preferences = {"noticeSource": "auto", "studentLevel": "undergrad", "homeSkin": "pixel",
-                            **expected["preferences"]}
+                            "coursePlan": [], "noticeKeywords": "", **expected["preferences"]}
     expected_todos = [{"date": "", "createdAt": 0, "completedAt": 0, "archived": False, **todo}
                       for todo in expected["todos"]]
     check("upgrade preserves preferences and adds explicit defaults", data["preferences"] == expected_preferences)

@@ -10,6 +10,7 @@ import {movePuzzle} from './assets/garden/puzzle2048.mjs';
 import {reservedStock,sellableStock} from './assets/garden/garden-loop.mjs';
 import {cropPurpose,readyOrders} from './assets/garden/garden-path.mjs';
 import {projectScene} from './assets/garden/garden-loop-ui.mjs';
+import {todayLetter,todaySummary} from './assets/garden/today.mjs';
 import {homeSkinPicker} from './assets/garden/home-skins.mjs';
 import {homeToolbox,homeToolResults} from './assets/garden/home-tools.mjs';
 import {createReleaseUI} from './assets/garden/release-ui.mjs';
@@ -389,9 +390,9 @@ await check('first run opens the guide, settings save keeps the flag',()=>{
  assert.match(source,/if\(workspaceReady&&!state\.preferences\.onboarded\)showGuide\(\)/,'启动时没有按存档状态决定是否展示引导；读档失败时不展示');
  assert.match(source,/next\.preferences=\{\.\.\.next\.preferences,theme:d\.theme,motion:!!d\.motion\}/,'保存设置会把「已看过引导」丢掉，用户每次打开都会被再教一遍');
  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
- assert.match(html,/<dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-intro"><form method="dialog">/);
+ assert.match(html,/<dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-access"><form method="dialog">/);
  assert.match(html,/数据只在本机/);
- assert.match(html,/Esc 关掉/,'必须写明可以跳过，否则用户以为每次打开都会弹');
+ assert.match(html,/<button class="quiet guide-skip" value="ok">先随便逛逛/,'首次引导有可直接点击的跳过入口');
 });
 
 await check('midnight refresh updates daily cards without replacing drafts and writes one visit',async()=>{
@@ -490,13 +491,13 @@ await check('study sections display only their requested tools and honor student
  const context=vm.createContext({state:createState(),studyTab:'focus',head:()=>'',sectionNav:()=>'',focusView:()=>'<section id="focus-only"></section>',
   todoHTML:()=>'<form id="todo-only"></form>',weeklyView:()=>'<section id="week-only"></section>',
   officialUI:{card:()=>'<section id="official-only"></section>'},academicUI:{card:()=>'<section id="calendar-only"></section>'},
-  schoolUI:{loginCard:()=>'<section id="graduate-login-only"></section>',timetableCard:level=>`<section id="timetable-${level}"></section>`},
+  schoolUI:{planCard:()=>'<section id="local-courses"></section>',loginCard:()=>'<section id="graduate-login-only"></section>',timetableCard:level=>`<section id="timetable-${level}"></section>`},
   campusUI:{grades:()=>'<section id="grades-only"></section>'},workspaceFailure:null,workspaceFailureHTML:()=>'<section id="recovery-only"></section>',notebookUI:{view:()=>'<section id="notes-only"></section>'}});
  vm.runInContext(section('function study(){','function settings(){'),context);
  let html=context.study();assert.match(html,/focus-only/);assert.match(html,/todo-only/);assert.match(html,/week-only/);
  assert.doesNotMatch(html,/official-only|calendar-only|timetable-|grades-only|id="student-level"/);
  context.studyTab='timetable';html=context.study();
- assert.match(html,/timetable-undergrad/);assert.match(html,/calendar-only/);assert.match(html,/id="student-level"/);
+ assert.match(html,/timetable-undergrad/);assert.match(html,/local-courses/);assert.match(html,/calendar-only/);assert.match(html,/id="student-level"/);
  assert.doesNotMatch(html,/graduate-login-only|focus-only|todo-only|week-only|grades-only/);
  context.state.preferences.studentLevel='graduate';html=context.study();assert.match(html,/graduate-login-only/);assert.match(html,/timetable-graduate/);
  context.studyTab='grades';html=context.study();assert.match(html,/grades-only/);assert.match(html,/id="student-level"/);
@@ -504,7 +505,7 @@ await check('study sections display only their requested tools and honor student
  context.workspaceFailure={message:'存档时间异常',raw:{}};
  for(const tab of ['focus','grades']){context.studyTab=tab;html=context.study();assert.match(html,/recovery-only/);assert.doesNotMatch(html,/focus-only|todo-only|grades-only|id="student-level"/,tab+' 依赖庭院存档，读档失败时不能显示占位数据')}
  context.studyTab='notes';assert.match(context.study(),/notes-only/,'课程笔记不依赖庭院存档');
- context.studyTab='timetable';html=context.study();assert.match(html,/timetable-graduate/);
+ context.studyTab='timetable';html=context.study();assert.match(html,/timetable-graduate/);assert.doesNotMatch(html,/local-courses/);
  assert.match(html,/id="student-level"[^]*只在本次打开期间有效[^]*学期按官方校历计算/,'占位状态里的培养层次和学期不能冒充已保存的设置');
 });
 
@@ -812,7 +813,7 @@ await check('a degraded workspace never lets the puzzle write over the unreadabl
 // O3：「看过引导」不等于「回访」。首访当天（或第一次重启前）关掉引导后，首页仍是首访标题、展开的伙伴栏，主按钮直接开始 5 分钟专注。
 function homeFixture(state,{firstSession=false}={}){
  const context=vm.createContext({state,firstSession,net:null,settle,activePet,petSprite,PETS,PET_SPRITES,level,esc,homeSkinPicker,homeSkinDetails,projectScene,campusSceneLinks,cropIcon,gardenNextStep,networkSummaryHTML,isReturningVisit,
-  homeToolbox,homeToolQuery:'',notebookUI:{summaryHTML:()=>''},todoHTML:()=>'',Date});
+  todayLetter,todaySummary,homeToolbox,homeToolQuery:'',notebookUI:{summaryHTML:()=>''},todoHTML:()=>'',Date});
  vm.runInContext(section('const pageIcons=','const pageTips=')+section('const sprite=','let petPlayer=')+section('const btn=','function paintGardenPath(')+section('function companionRoster(','function renderStudyProgress(')+section('function home(){','function network(){'),context);
  const html=context.home(),letter=/<div class="home-letter">[\s\S]*?<p class="home-local">/.exec(html)?.[0]||'';
  return {html,title:/<h1 id="home-title">([\s\S]*?)<\/h1>/.exec(html)?.[1]||'',primary:/<div class="actions">([\s\S]*?)<\/div>/.exec(letter)?.[1]||'',companions:/<details class="home-companions" id="home-companions" ?(open)?>/.exec(html)};
@@ -844,13 +845,13 @@ await check('the welcome guide routes student intents and keeps the optional 5-m
  assert.ok(shown.length>=3&&shown.length<=4,'欢迎图放 3–4 位伙伴');
  for(const id of shown)assert.ok(current.has(id),`欢迎图里的 #${id} 不是现在可选的伙伴（阿青已退到「老朋友」）`);
  assert.equal((html.match(/class="guide-choice"/g)||[]).length,3,'按找信息、记笔记、认识伙伴分成三个入口');
- for(const value of ['notices','library','notes','garden','focus','ok'])assert.match(html,new RegExp('<button[^>]+value="'+value+'"'),'缺少引导入口 '+value);
- assert.match(html,/<p class="guide-access">[^<]*无需学校账号[^<]*联网[^<]*个人业务[^<]*登录/);
+ for(const value of ['network','notices','library','notes','garden','focus','ok'])assert.match(html,new RegExp('<button[^>]+value="'+value+'"'),'缺少引导入口 '+value);
+ assert.match(html,/<p id="guide-access" class="guide-access">[^<]*无需学校账号[^<]*联网[^<]*个人业务[^<]*登录/);
  let onClose,routes=[],events=[];const guide={open:false,returnValue:'',querySelector:()=>({querySelectorAll:()=>[],addEventListener(){},removeEventListener(){}}),removeEventListener(){},showModal(){this.open=true},addEventListener:(type,fn)=>{if(type==='close')onClose=fn}};
- const context=vm.createContext({$:selector=>selector==='#guide'?guide:null,exitHint:()=>'',markOnboarded:async()=>{},navigate:(...args)=>{routes.push(args);events.push('navigate');return true},notebookUI:{startLecture:async()=>events.push('newLecture'),focusBody:()=>events.push('focusBody')},
+ const context=vm.createContext({$:selector=>selector==='#guide'?guide:null,exitHint:()=>'',markOnboarded:async()=>{},runDiagnosis:async()=>routes.push(['network']),navigate:(...args)=>{routes.push(args);events.push('navigate');return true},notebookUI:{startLecture:async()=>events.push('newLecture'),focusBody:()=>events.push('focusBody')},
   act,state:null,run:async work=>{await work()},commit:async next=>{context.state=next;events.push('commit')},reactPet:action=>events.push(action)});
  vm.runInContext(section('function showGuide(){','function markOnboarded('),context);
- for(const [value,expected] of [['notices',[['services','notices']]],['library',[['services','library']]],['notes',[['study','notes']]],['focus',[['study','focus']]],['garden',[['garden','pet']]],['ok',[]],['',[]]]){guide.open=false;routes=[];events=[];context.state=createState();context.showGuide();guide.returnValue=value;await onClose();assert.deepEqual(routes,expected,value);
+ for(const [value,expected] of [['network',[['network']]],['notices',[['services','notices']]],['library',[['services','library']]],['notes',[['study','notes']]],['focus',[['study','focus']]],['garden',[['garden','pet']]],['ok',[]],['',[]]]){guide.open=false;routes=[];events=[];context.state=createState();context.showGuide();guide.returnValue=value;await onClose();assert.deepEqual(routes,expected,value);
   // 按钮写的是「先专注 5 分钟」：和首页主按钮一样真的开始 5 分钟，再打开专注页；其余选项不开始专注。
   if(value==='focus'){assert.equal(context.state.game.focus?.duration,5,'「先专注 5 分钟」要真的开始 5 分钟');assert.deepEqual(events,['commit','focusStart','navigate'],'先开始专注再打开专注页')}
   else assert.equal(context.state.game.focus,null,value+' 不能开始专注');

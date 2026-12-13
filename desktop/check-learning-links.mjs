@@ -135,9 +135,9 @@ await check('note task creation waits for the draft save and carries a stable no
   onTask:async(text,source)=>{assert.equal(saved,true);tasks.push({text,source:copy(source)})},toast:text=>messages.push(text)});
  vm.runInContext(actionCode,context);const pending=context.actionRun('task',{});assert.deepEqual(tasks,[]);
  gate.resolve();await pending;
- assert.deepEqual(tasks,[{text:'研究例题的证明',source:{type:'note',noteId:'n2',title:'课堂笔记'}}]);assert.equal(messages.length,1);
+ assert.deepEqual(tasks,[{text:'研究例题的证明',source:{type:'note',noteId:'n2',title:'课堂笔记',quote:'研究例题的证明',offset:2}}]);assert.equal(messages.length,0,'opening a draft must not announce a save');
  context.flush=async()=>{throw Error('保留尚未保存的正文')};await assert.rejects(context.actionRun('task',{}),/尚未保存/);
- assert.equal(tasks.length,1);assert.equal(area.value,note.body);assert.equal(messages.length,1);
+ assert.equal(tasks.length,1);assert.equal(area.value,note.body);assert.equal(messages.length,0);
 });
 
 async function noteHarness(){
