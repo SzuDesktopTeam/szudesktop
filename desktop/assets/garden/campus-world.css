@@ -50,7 +50,7 @@ body[data-home-skin] .card-head {border-color:var(--world-line)}
 body[data-home-skin] .empty {background:var(--world-desk);border:1px dashed var(--world-line);border-radius:13px}
 body[data-home-skin] .card > h2:first-child {font:660 20px/1.45 var(--body);color:var(--world-ink)}
 body[data-home-skin] .card details summary {color:var(--world-accent)}
-body[data-page=garden] :is(.pet-traits>span,.pet-frame-strip figure,.garden-project-strip,.journey-feature,.project-owned>div,.order-note,.pet-personality,.journey-card,.keepsake-shelf>span,.pet-speech){border-radius:12px}
+body[data-page=garden] :is(.pet-traits>span,.pet-frame-strip figure,.garden-project-strip,.journey-feature,.project-owned>div,.order-note,.pet-personality,.journey-card,.keepsake-shelf>span){border-radius:12px}
 body[data-page=garden] .pet-traits>span {padding:5px 10px}
 body[data-page=garden] .pet-personality .eyebrow {color:var(--world-muted)}
 body[data-home-skin] .subnav .item-icon {width:19px;height:19px;flex:0 0 19px}
