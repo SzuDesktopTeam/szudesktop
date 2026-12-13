@@ -2,6 +2,12 @@
 
 给组织分发和试用的维护者用：一句话定位、按当下痛点直接发的话术、视频与分享图文案，以及 10 分钟小忙的通用文案。观察怎么记见[首轮试用观察表](trial-observation.md)。
 
+## 本轮公开招募
+
+[招募帖与反馈](https://github.com/SzuDesktopTeam/szudesktop/issues/80) · [beta0.9.16 下载](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
+
+> 下一节课在哪间教室？上次没听懂的那句话记在哪一页？我做了一个给深大同学用的桌面工具「荔枝庭院」，把课表和每节课的笔记放在一起，桌角还住着一只像素伙伴。想找 5 位第一次用的 Windows 同学试 5 分钟，不用登录学校账号。只要告诉我哪一步最想关掉就好。https://github.com/SzuDesktopTeam/szudesktop/issues/80
+
 ## 一句话介绍
 
 > szuDesktop：校园网连不上时一次定位卡在哪一段，17 个学院的公告、馆藏位置与校历课表收在同一个桌面窗口。免安装、免登录就能开始用；记录只存在你自己的电脑上，源码公开、MIT 许可。
