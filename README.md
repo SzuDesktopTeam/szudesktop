@@ -11,8 +11,6 @@
 
 ![platforms](https://img.shields.io/badge/Windows%2010%2F11-macOS%2013%2B%20preview-4a6fa5?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-52764d?style=flat-square) ![release](https://img.shields.io/github/v/release/SzuDesktopTeam/szudesktop?include_prereleases&style=flat-square&label=release&color=a3485d)
 
-> 以下 beta0.9.16 链接待构建完成后生效。[下载上一版](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.15)
-
 **[下载 Windows 安装版](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe)**　·　**[便携版 · 不用安装，双击就能用](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe)**　·　[Mac / 其他下载](#下载)　·　[一分钟视频](https://www.bilibili.com/video/BV1wZpA66EVd/)
 
 **简体中文** · [English](docs/README_en.md) · [使用指南](docs/guide/README.md) · [架构决策](docs/adr/README.md) · [反馈问题](docs/guide/feedback.md)
