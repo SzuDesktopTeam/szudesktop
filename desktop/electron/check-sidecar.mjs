@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseListenUrl,parseSidecarEndpoint,createEndpointParser,launchUrl,redactToken,TOKEN_HEADER,startupFailureReason,lastStderrLine,STARTUP_REASON_MAX,STDERR_DETAIL_MAX} from './listen-url.mjs';
+import {parseListenUrl,parseSidecarEndpoint,createEndpointParser,launchUrl,redactToken,startupFailure,TOKEN_HEADER,startupFailureReason,lastStderrLine,STARTUP_REASON_MAX,STDERR_DETAIL_MAX} from './listen-url.mjs';
 import {startSidecar,stopSidecar,startupErrorText,TASKKILL_TIMEOUT_MS} from './sidecar.mjs';
 import {isSafeExternalUrl} from './external-url.mjs';
 import {createEngineMonitor,ENGINE_HEALTH_INTERVAL_MS} from './engine-monitor.mjs';
@@ -116,6 +116,16 @@ test('launchUrl / redactToken: 首次地址带一次性凭据，错误信息里�
   assert.equal(redactToken(message+message,FAKE_TOKEN).includes(FAKE_TOKEN),false);
   for(const token of [undefined,null,''])assert.equal(redactToken('原样',token),'原样');
   assert.equal(redactToken(undefined,FAKE_TOKEN),'');
+});
+
+test('startupFailure: 只读异常不被改写，报告脱敏，保留引导类型',()=>{
+  const error=new DOMException('timeout '+FAKE_TOKEN,'TimeoutError');
+  assert.equal(startupFailure(error,FAKE_TOKEN).message,'timeout <会话凭据>');
+  assert.equal(error.message,'timeout '+FAKE_TOKEN);
+  for(const flag of ['reason','retryLater']){
+    const original=Object.assign(Error('启动失败'),{[flag]:true});
+    assert.equal(startupErrorText(startupFailure(original,FAKE_TOKEN)),startupErrorText(original));
+  }
   assert.equal(TOKEN_HEADER,'X-SZU-Token');
 });
 
@@ -395,7 +405,8 @@ test('engine monitor: 自己的引擎退出或复用的服务失联时只提示�
   await owned.failed('窗口进程意外结束，请重新打开应用');assert.equal(dialog.boxes.length,1,'only one prompt per run');
   // 复用便携版的引擎：定时查健康状态，别的应用占了端口或服务停了才提示；退出流程中不查。
   let health={ok:true,app:'szuDesktop'},checks=0,tick=null;
-  const reused=createEngineMonitor({app,dialog,getMainWindow:()=>null,isQuitting:()=>quitting,
+  const failures=[];
+  const reused=createEngineMonitor({app,dialog,getMainWindow:()=>null,isQuitting:()=>quitting,recordError:message=>failures.push(message),
     fetch:async(url,options)=>{checks++;assert.equal(url,'http://127.0.0.1:1/api/health');assert.ok(options.signal);return {ok:true,json:async()=>health};},
     setInterval:(fn,ms)=>{assert.equal(ms,ENGINE_HEALTH_INTERVAL_MS);tick=fn;return {unref(){}};},clearInterval:()=>{tick=null;}});
   reused.watch({owned:false,baseUrl:'http://127.0.0.1:1'});
@@ -404,6 +415,7 @@ test('engine monitor: 自己的引擎退出或复用的服务失联时只提示�
   quitting=false;await tick();await settle();
   assert.equal(dialog.boxes.length,2);assert.equal(dialog.boxes[1].parent,null,'without a main window the prompt is app-modal');
   assert.match(dialog.boxes[1].options.detail,/^此前已运行的后台服务已停止/);assert.equal(app.relaunches,1,'"退出" does not relaunch');
+  assert.deepEqual(failures,['复用服务健康检查失败：Error']);
   reused.stop();assert.equal(tick,null);
 });
 

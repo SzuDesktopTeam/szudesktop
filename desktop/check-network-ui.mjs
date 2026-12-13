@@ -142,7 +142,7 @@ const diagFailed=diagErrorHTML('<i>诊断失败</i>');
 assert.match(diagFailed,/诊断没能完成/);assert.match(diagFailed,/&lt;i&gt;诊断失败&lt;\/i&gt;/);
 assert.equal(NETWORK_GUIDE_URL,'https://github.com/SzuDesktopTeam/szudesktop/blob/main/docs/guide/network.md');
 for(const view of [diagnosed,diagFailed]){assert.ok(view.includes(`href="${NETWORK_GUIDE_URL}" target="_blank" rel="noopener noreferrer">校园网指南 ↗</a>`));assert.doesNotMatch(view,/<i>/)}
-assert.match(app,/el\.innerHTML=diagErrorHTML\(e\.message\);throw e\}lastDiag=d;el\.dataset\.tone=d\.internet_ok\?'info':'warning';el\.innerHTML=diagResultHTML\(d\);/,'网络诊断结果要带校园网指南链接，并记下最近一次结论给诊断报告');
+assert.match(app,/el\.innerHTML=diagErrorHTML\(e\.message\);throw e\}lastDiag=\{\.\.\.d,at:Date\.now\(\)\};el\.dataset\.tone=d\.internet_ok\?'info':'warning';el\.innerHTML=diagResultHTML\(d\);/,'网络诊断结果要带校园网指南链接，并记下最近一次结论给诊断报告');
 console.log('PASS diagnosis results link to the campus network guide and escape their text');
 const attemptAt=1790000000,attemptTime=new Date(attemptAt*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
 assert.equal(autoLoginHTML(null),'');assert.equal(autoLoginHTML(connected),'');assert.equal(autoLoginHTML({auto_login:{result:'unknown'}}),'');

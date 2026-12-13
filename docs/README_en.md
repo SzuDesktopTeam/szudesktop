@@ -2,20 +2,38 @@
 
 # szuDesktop · Lychee Garden
 
-**When the campus network fails, find out which link broke in one check. College notices, library locations, the academic calendar and your timetable, in one window.**
+**Your next room, class notes and campus notices, all in one window.**
 
-One desktop window for Shenzhen University students: sign-in and diagnostics, notice articles and attachments from 17 colleges, library call numbers and availability, course notes and focus sessions.<br>
-**Your data stays on this computer:** no account, no server, no telemetry. The source is public under MIT.
+Built for Shenzhen University students. Check your timetable, follow news from 17 colleges, find a library book or look up study spaces.<br>
+**No separate app account or telemetry.** Your notebook, tasks and garden live on your computer. Personal queries use your own school access.
 
 *Focus sessions earn garden coins to grow crops, care for a pixel companion and build a lakeside garden.*
 
 ![platforms](https://img.shields.io/badge/Windows%2010%2F11-macOS%2013%2B-4a6fa5?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-52764d?style=flat-square) ![release](https://img.shields.io/github/v/release/SzuDesktopTeam/szudesktop?include_prereleases&style=flat-square&label=release&color=a3485d)
 
-**[Download for Windows](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-Setup-0.9.15.exe)**　·　**[Portable · no install, just double-click](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-portable.exe)**　·　[Mac / other downloads](#download)　·　[One-minute video](https://www.bilibili.com/video/BV1wZpA66EVd/)
+> The beta0.9.16 links below will be active once the build finishes. [Previous release](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.15)
+
+**[Download for Windows](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe)**　·　**[Portable · no install, just double-click](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe)**　·　[Mac / other downloads](#download)　·　[One-minute video](https://www.bilibili.com/video/BV1wZpA66EVd/)
 
 [简体中文](../README.md) · **English** · [User guide](guide/README.md) · [Architecture decisions](adr/README.md) · [Report a problem](guide/feedback.md)
 
 </div>
+
+## From the next class to tomorrow’s review
+
+> **Before upgrading** back up the garden and your notebook separately under Settings → Storage & Privacy. Once saved in this release, the garden cannot be opened in older versions.
+
+![Home shows the next class beside Lake Wenshan, with shortcuts to the notebook and garden below](readme-home.png)
+
+**9:45 a.m. Where’s the next lecture?** Home shows Linear Algebra at 10:00 in Huiwen H3-201 beside a view of Lake Wenshan. Open the class notebook to start writing. Come back during the break and you’ll land on the same page.
+
+**Free on Friday afternoon?** Pick Friday in the [seven-day view](preview-week.png) to see your remaining classes that day. Add a class manually or choose one from the school timetable and confirm its date and times before saving it locally.
+
+**Still puzzling over one sentence?** Select it in your [class notes](readme-notes.png) and schedule a review. Tomorrow, jump back to the passage from Home. After 25 minutes of focus, mark it understood or revisit it the next day. [See the lake at night](preview-today-night.png)
+
+You can also watch notice titles for keywords locally and copy a book’s shelf location and call number. For community rooms, choose a time, submit the reservation on the school site yourself, then save a local reminder.
+
+[Development and verification](STATUS.md#s86) · [Storage and privacy](guide/data-and-privacy.md)
 
 ## What can I do with it?
 
@@ -28,9 +46,9 @@ One desktop window for Shenzhen University students: sign-in and diagnostics, no
 
 **Free and open source, with no ads or purchases.** Notes, todos, focus and the garden work offline without a school account. Notices and library searches need an internet connection; personal school services are authorised by your own school identity, and the installer opens official sign-in pages directly, with no need to copy cookies. [Privacy and security](#privacy-and-security) lists exactly what is stored and where requests go.
 
-![Actual home screen, with notes, focus and six campus-tool shortcuts on one page](readme-home.png)
+![Study spaces, availability, reminders and booking rules](readme-services.png)
 
-*Search the home screen for “查书” (library), “公告” (notices) or “GPA” to find a tool, or continue your last note. This is the actual interface in the current version.*
+*Open Campus Services to check availability and rules. Confirm the booking on the official page, then add a reminder.*
 
 [School notices](#school-notices-find-updates-from-your-college) · [Timetables and grades](#academic-tools-timetables-calendars-study-programmes-and-gpa) · [Library](#library-find-a-book-and-where-to-pick-it-up) · [Spaces and electricity](#campus-life-spaces-sports-and-dorm-electricity) · [Course notes](#course-notes-from-class-records-to-revision-plans) · [Companions and garden](#desktop-companions-and-the-garden)
 
@@ -69,9 +87,9 @@ The Windows installer, portable EXE and Mac app open the school's own sign-in pa
 
 Enter a title, author or subject → choose a catalogue record → expand **View holdings** (查看馆藏). Each copy shows its **location, call number and availability**. Search results support pagination, and the original school catalogue page remains available. The library's records determine actual borrowing availability.
 
-![Actual library results, with a record expanded to show locations, call numbers and availability](readme-campus.png)
+![Library search with a sample record and shelf location](readme-campus.png)
 
-*The screenshot shows records and holdings returned by a real query. Use the location and call number to find the book.*
+*Sample data. Copy the location and call number to take with you. The library has the latest availability.*
 
 Personal loans, CNKI and Wanfang open directly on the official pages under your school's authorisation. [Library guide →](guide/campus.md)
 
@@ -91,13 +109,13 @@ Each service determines its own sign-in, network and access requirements. The ap
 
 **Keep each course's notes together. Write during class, then turn anything you need to revisit into a todo.**
 
-![Actual notes interface, with courses on the left, an example note in the centre and its outline on the right](readme-notes.png)
+![Class notebook with a course shelf, a page list and a lined editor](readme-notes.png)
 
-*Example: create a page for Linear Algebra, use the outline to find “Eigenvalues and eigenvectors”, then add a revision task. The course and note shown are demonstration content.*
+*Select a question in your lecture notes and schedule it for review. The class and note shown here are examples.*
 
 1. **Write.** Create a course or topic and start from a class, reading or research-meeting template. Write Markdown, read the formatted page and navigate its outline in one window.
 2. **Find it again.** Search titles and body text, or continue the most recent page from the home screen. Notes save automatically on your computer; recover deleted pages from the recycle bin, import Markdown / TXT, export individual pages or back up the whole notebook.
-3. **Follow through.** Turn a selected sentence into a todo and return to its original note whenever you need the context, even after renaming or moving it. Start a linked focus session for 5, 25 or 45 minutes, or choose your own duration. Mark the task complete yourself.
+3. **Review.** Select a passage and choose a date. Jump back to it from Home, even after renaming the note. Focus for 5, 25 or 45 minutes, or pick a duration of your own.
 
 **Want to write with classmates?** Each course can link to a Feishu Docx or Wiki document for collaborative editing on Feishu's own page. After installing, configuring and authorising `lark-cli` yourself, you can also import a read-only local copy. The local copy is one-way, and your notes stay on your own computer.
 
@@ -133,6 +151,8 @@ Focus and farm at your own pace as you build the garden. [Garden gameplay and co
 
 ### Four campus scenes to study in
 
+![Choose a view and set your preferences](readme-settings.png)
+
 Alongside the default **Pixel Courtyard**, choose **Lakeside Daylight, After-rain Bookshop or Blue-hour Terrace**. The three additional environments use actual 3D scenes with toon rendering. Changing the view does not reset your notes, companions or farm.
 
 ![After-rain Bookshop scene, with shelving, a bicycle, a bench and tree shadows](readme-scene-bookshop.jpg)
@@ -151,14 +171,14 @@ Router, proxy and VPN setups each get their own diagnostic result and a next ste
 
 **Windows 10 / 11 (64-bit) and macOS 13 or later.** Linux has the campus-network command-line tool.
 
-**beta0.9.15 · Campus-network diagnosis leads the README and the app home screen; product copy and architecture consolidated.** [Release notes and all downloads](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.15). The scope of school services is listed below.
+**beta0.9.16 · Seven-day timetable, linked lecture notes and redesigned campus services and settings.** [Release notes and downloads](https://github.com/SzuDesktopTeam/szudesktop/releases/tag/beta0.9.16)
 
 | Your computer | Choose this | To open it |
 | :-- | :-- | :-- |
-| **Windows · recommended** | [Download Windows installer](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-Setup-0.9.15.exe) | Follow the installer; includes its own window, desktop companion and tray icon |
-| Windows · no installation | [Download portable EXE](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-portable.exe) | Run the file; shares local records with the installer edition |
-| **Mac · Apple silicon** | [Download arm64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-mac-arm64.dmg) | Open it and drag the app into Applications |
-| **Mac · Intel** | [Download x64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.15/szuDesktop-0.9.15-mac-x64.dmg) | Open it and drag the app into Applications |
+| **Windows · recommended** | [Download Windows installer](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-Setup-0.9.16.exe) | Follow the installer; includes its own window, desktop companion and tray icon |
+| Windows · no installation | [Download portable EXE](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-portable.exe) | Run the file; shares local records with the installer edition |
+| **Mac · Apple silicon** | [Download arm64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-mac-arm64.dmg) | Open it and drag the app into Applications |
+| **Mac · Intel** | [Download x64 DMG](https://github.com/SzuDesktopTeam/szudesktop/releases/download/beta0.9.16/szuDesktop-0.9.16-mac-x64.dmg) | Open it and drag the app into Applications |
 
 Unsure which Mac build to choose? Check the chip or processor under **Apple menu → About This Mac**. No developer tools are needed. For the lightweight browser edition and command-line tool, see the [installation guide](guide/install.md).
 
@@ -194,7 +214,7 @@ When you need timetables, grades or bookings, follow the relevant page's steps t
 
 **Notices, library searches, course notes, todos, focus and the garden work out of the box, with no school account.** Personal services are authorised by the school identity provider; the installer opens official sign-in pages directly, with no need to copy cookies.
 
-- **School services:** personal timetables and online grades, class timetables and study programmes, dormitory electricity, venue schedules and bookings, and college piano rooms are read in-app under your own permissions. Venue bookings re-check availability first and are submitted only after your explicit confirmation. Degree progress, lecture records, personal loans, CNKI and Wanfang open on official pages. The write-operation boundary is recorded in [ADR 0006](adr/0006-write-operations-boundary.md).
+- **School services:** personal timetables and online grades, class timetables and study programmes, dormitory electricity, venue availability and college piano rooms are read in-app under your own permissions. You book community spaces on the school site. Sports bookings re-check availability and require your explicit confirmation before submission. Degree progress, lecture records, personal loans, CNKI and Wanfang open on official pages. The write-operation boundary is recorded in [ADR 0006](adr/0006-write-operations-boundary.md).
 - **Your data stays yours.** The garden and todos are backed up separately from course notes, and Feishu documents import a read-only local copy. Records stay on this computer; moving to another device means exporting and importing them yourself.
 - **Platforms:** Windows 10 / 11, macOS 13+, and the `szunet` campus-network CLI on Linux.
 

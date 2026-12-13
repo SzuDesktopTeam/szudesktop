@@ -2,6 +2,7 @@
 // 和社区空间（swzx）是两回事：这里是羽毛球、篮球这些运动场地。
 // 提交的字段映射还没实测，解析已做宽松容错；调试用 raw_sample 会带回学校返回的开头一段。
 import {esc} from './html.mjs';
+import {pixelIcon} from './pixel.mjs';
 
 const KINDS={'1':'包场','2':'散场'};
 
@@ -14,11 +15,11 @@ export function createSportUI({api,toast}){
 
  function content(){
   const roomOptions=rooms.map(r=>`<option value="${esc(r.id)}"${r.id===room?' selected':''}>${esc(KINDS[r.kind]||'场地')} · ${esc(r.name)}（${esc(r.campus==='2'?'丽湖':'粤海')}）</option>`).join('');
-  return `<div class="card-head"><h2 class="icon-heading tone-info">体育场馆</h2><span class="badge" data-tone="info">学校运动场地</span></div>
-  <p>选择运动项目与日期，查看学校开放的时段。</p>
+  return `<div class="card-head"><h2 class="icon-heading tone-info">${pixelIcon('i-medal','heading-icon')}体育场馆</h2><span class="badge" data-tone="info">学校运动场地</span></div>
+  ${rooms.length?'':'<p>选择运动项目与日期，查看学校开放的时段。</p>'}
   ${needLogin?`<div class="notice" data-tone="warning"><p>还没登录学校系统。先打开学校窗口登录一次，之后会记住。</p><div class="actions">${hasWindow()?`<button type="button" class="primary" data-action="sport-login">打开学校窗口</button>`:''}${canSync()?`<button type="button" data-action="sport-sync"${busy?' disabled':''}>登录完成了</button>`:''}</div></div>`:''}
-  <div class="actions"><button type="button" data-action="sport-venues"${busy?' disabled':''}>${rooms.length?'刷新场地':'先读场地'}</button></div>
-  ${rooms.length?`<div class="grid"><div><label for="sport-room">场地 · ${rooms.length}</label><select id="sport-room"${committing?' disabled':''}>${roomOptions}</select></div><div><label for="sport-date">使用日期</label><input id="sport-date" type="date" value="${esc(date)}"${committing?' disabled':''}></div></div><div class="actions"><button type="button" data-action="sport-times"${busy?' disabled':''}>查询时段</button></div>`:''}
+  <div class="actions"><button type="button" class="${rooms.length||needLogin?'':'primary'}" data-action="sport-venues"${busy?' disabled':''}>${pixelIcon('i-compass')}${rooms.length?'刷新场地':'查看场地'}</button></div>
+  ${rooms.length?`<div class="venue-query"><div><label for="sport-room">场地 · ${rooms.length}</label><select id="sport-room"${committing?' disabled':''}>${roomOptions}</select></div><div><label for="sport-date">使用日期</label><input id="sport-date" type="date" value="${esc(date)}"${committing?' disabled':''}></div><button type="button" class="primary" data-action="sport-times"${busy?' disabled':''}>查询时段</button></div>`:''}
   <div id="sport-results">${resultsHTML()}</div>`;
  }
 

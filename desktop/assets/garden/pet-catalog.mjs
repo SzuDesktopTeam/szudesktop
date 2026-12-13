@@ -3,7 +3,7 @@ import {PET_DIALOGUE,PET_PERSONALITIES} from './pet-dialogue.mjs';
 // ID 是存档的一部分。停用伙伴应设 available:false，保留定义以读取旧记录。
 export const DEFAULT_PET='libao';
 export const PETS={
- libao:{name:'荔宝',sprite:'libao',viewBox:'0 0 52 56',states:true,available:true,description:'荔枝庭院的老朋友，热情又爱笑。',greeting:'嗨，我是荔宝！今天也一起加油。',lines:PET_DIALOGUE.libao,personality:PET_PERSONALITIES.libao},
+ libao:{name:'荔宝',sprite:'libao',viewBox:'0 0 52 56',states:true,available:true,description:'荔枝庭院的老朋友，热情又爱笑。',greeting:'文山湖的鸭子到齐了，就等你啦！',lines:PET_DIALOGUE.libao,personality:PET_PERSONALITIES.libao},
  chestnut:{name:'栗栗',sprite:'cat',viewBox:'0 0 20 22',states:true,available:true,description:'一脸理所当然的栗色小猫，正认真看守一个空纸箱。',greeting:'喵。这个位置我试过了，可以坐。',lines:PET_DIALOGUE.chestnut,personality:PET_PERSONALITIES.chestnut},
  egret:{name:'小白',sprite:'egret',viewBox:'0 0 32 32',states:true,available:true,description:'文山湖边的白鹭，踱着细步替你守住一小片安静。',greeting:'湖边的风很舒服，陪你坐一会儿。',lines:PET_DIALOGUE.egret,personality:PET_PERSONALITIES.egret},
  pingu:{name:'Pingu',sprite:'pingu',viewBox:'0 0 32 40',states:true,available:true,description:'红嘴巴的小企鹅，走路摇摇晃晃，一高兴就 Noot Noot。',greeting:'Noot Noot！这块位置，可以留给我吗？',lines:PET_DIALOGUE.pingu,personality:PET_PERSONALITIES.pingu},

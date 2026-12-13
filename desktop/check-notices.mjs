@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createNoticesUI,matchCollege,staleNote} from './assets/garden/notices.mjs';
+import {createCampusUI} from './assets/garden/campus-ui.mjs';
 globalThis.document={getElementById:()=>({innerHTML:''})};
 const sources=[{id:'undergrad',name:'教务部',url:'https://jwb.szu.edu.cn/index/jwtz.htm',group:'university',readable:true},{id:'college-fe',name:'教育学部',url:'https://fe.szu.edu.cn/xbzx/tzgg.htm',group:'college',readable:true},{id:'college-law',name:'法学院',url:'https://law.szu.edu.cn/xwjc/xygg.htm',group:'college',readable:true},{id:'college-csse',name:'计算机与软件学院',url:'https://csse.szu.edu.cn/',group:'college',readable:false,note:'暂未接入，请在学院官网查看。'}];
 const response=id=>({source:sources.find(s=>s.id===id).name,items:[{title:id+' 公告 <script>',date:'2026-09-20',url:sources.find(s=>s.id===id).url}],fetched_at:'2026-09-20T12:00:00Z',stale:false});
@@ -49,6 +50,39 @@ await check('first visit reads the saved college once, with no background read b
  assert.match(requests[1],/source=college-law/);
  await first.enter();await first.enter();assert.equal(requests.length,2,'rerendering and returning to notices must not poll');
  assert.match(first.card(),/刷新公告/);
+});
+await check('returning after ten minutes compares new URLs only with the same source, in memory',async()=>{
+ let clock=Date.parse('2026-09-20T12:00:00Z'),reads=0;
+ const ui=createNoticesUI({getSource:()=> 'college-law',now:()=>clock,api:async path=>{
+  if(path.endsWith('/notice-sources'))return {sources};
+  const id=new URL('http://localhost'+path).searchParams.get('source');
+  const data=response(id);reads++;
+  if(id==='college-law'&&reads>=2)data.items.unshift({title:'第二批通知',date:'2026-09-20',url:'https://law.szu.edu.cn/b.htm'});
+  data.fetched_at=new Date(clock).toISOString();
+  return data;
+ }});
+ await ui.enter();assert.doesNotMatch(ui.card(),/>新增</);
+ clock+=599999;await ui.enter();assert.equal(reads,1);
+ clock++;await ui.enter();assert.equal(reads,2);assert.match(ui.card(),/第二批通知/);
+ assert.equal(ui.card().match(/>新增</g)?.length,1);
+ await ui.change({target:{id:'feed-source',value:'college-fe'}});await nextTurn();
+ assert.doesNotMatch(ui.card(),/>新增<|第二批通知/);
+ await ui.change({target:{id:'feed-source',value:'college-law'}});await nextTurn();
+ assert.doesNotMatch(ui.card(),/>新增</);
+});
+await check('opening stale notices keeps an active search until cleared and retains dated results when offline',async()=>{
+ let clock=Date.parse('2026-09-20T12:00:00Z'),reads=0;
+ const ui=createNoticesUI({getSource:()=> 'college-law',now:()=>clock,api:async path=>{
+  if(path.endsWith('/notice-sources'))return {sources};
+  if(++reads===2)throw Error('未连接网络');
+  return response('college-law');
+ }});
+ await ui.enter();ui.input({target:{id:'notice-query',value:'公告'}});await ui.click('notice-search');
+ clock+=86400000;await ui.enter();assert.equal(reads,1);assert.match(ui.card(),/关键词「公告」/);
+ await ui.click('notice-search-clear');assert.equal(reads,2);
+ assert.match(ui.card(),/未连接网络/);assert.match(ui.card(),/上次读取/);assert.match(ui.card(),/college-law 公告/);
+ await ui.enter();assert.equal(reads,2);
+ clock+=60000;await ui.enter();assert.equal(reads,3);assert.doesNotMatch(ui.card(),/未连接网络/);
 });
 await check('entering while catalog is loading shares that request and waits to read its saved source',async()=>{
  let finishCatalog,finishFeed;const requests=[];
@@ -185,5 +219,52 @@ await check('collapsing and reopening a pending body shares its read instead of 
  const ui=createNoticesUI({api:()=>{reads++;return new Promise(resolve=>{finish=resolve})}});
  const first=ui.click('notice-open',button);await ui.click('notice-open',button);const reopened=ui.click('notice-open',button);
  assert.equal(reads,1,'reopening a pending body must not duplicate a public school request');finish({body:'公开正文',attachments:[]});await first;await reopened;assert.match(box.innerHTML,/公开正文/);
+});
+await check('campus watch saves locally, matches any title, and can reveal matches beyond the latest twelve',async()=>{
+ let state={preferences:{noticeSource:'college-law',studentLevel:'graduate'}};
+ const requests=[],feed={...response('college-law'),items:Array.from({length:15},(_,i)=>({
+  title:['甲等奖学金','考试安排','无关通知'][i]||(i===14?'Ai 技术讲座':'一般通知'),
+  date:'2026-11-15',url:'https://law.szu.edu.cn/info/101/'+i+'.htm'
+ }))};
+ const make=()=>createCampusUI({getState:()=>state,commit:async next=>{state=next},api:async path=>{
+  requests.push(path);return path.endsWith('/notice-sources')?{sources:officialSources}:path.includes('/search?')?officialResult('college-law'):feed;
+ }});
+ const view=make();await view.enterNotices();
+ const page=()=>view.services('notices');
+ const save=keywords=>view.submit({id:'notice-watch-form'},{keywords});
+ const entry='  奖学金，考试, AI  评优  ';
+ view.input({target:{id:'notice-keywords',value:entry}});
+ assert.match(page(),/value="  奖学金，考试, AI  评优  "/);
+ assert.equal(await save(entry),true);
+ assert.deepEqual(state.preferences,{noticeSource:'college-law',studentLevel:'graduate',noticeKeywords:entry.trim()});
+ assert.equal(page().match(/>关注</g)?.length,2);assert.doesNotMatch(page(),/Ai 技术讲座/);
+ await view.click('notice-watch-toggle');
+ assert.match(page(),/Ai 技术讲座/);assert.doesNotMatch(page(),/无关通知/);
+ assert.equal(requests.length,2,'watching never queries school');
+ view.input({target:{id:'notice-query',value:'一般'}});
+ await view.click('notice-search');
+ assert.doesNotMatch(page(),/notice-watch|>关注<|Ai 技术讲座/);
+ assert.match(page(),/第1页/);assert.equal(new URL('https://local'+requests.at(-1)).searchParams.get('q'),'一般');
+ await view.click('notice-search-clear');assert.match(page(),/Ai 技术讲座/);
+ const reopened=make();await reopened.enterNotices();
+ assert.match(reopened.services('notices'),/value="奖学金，考试, AI  评优"/);
+ assert.equal(reopened.services('notices').match(/>关注</g)?.length,2);
+ await save('书法');assert.match(page(),/没有匹配/);assert.doesNotMatch(page(),/一般通知/);
+ await save('  ');assert.equal(state.preferences.noticeKeywords,'');assert.doesNotMatch(page(),/notice-watch-toggle/);assert.match(page(),/一般通知/);
+});
+await check('watch draft survives save failure, changes during a save, and escapes titles and input',async()=>{
+ let state={preferences:{noticeSource:'college-fe',noticeKeywords:'公告'}},finish;
+ const view=createCampusUI({getState:()=>state,commit:next=>new Promise((resolve,reject)=>{finish=err=>{if(err)reject(err);else{state=next;resolve()}}}),api:async path=>path.endsWith('/notice-sources')?{sources}:response('college-fe')});
+ await view.enterNotices();
+ const page=()=>view.services('notices');
+ const edit=value=>view.input({target:{id:'notice-keywords',value}});
+ const save=keywords=>view.submit({id:'notice-watch-form'},{keywords});
+ const typed='<b>"研究生"';edit(typed);
+ const failed=save(typed);finish(Error('磁盘已满'));await failed;
+ assert.match(page(),/磁盘已满/);assert.match(page(),/&lt;b&gt;&quot;研究生&quot;/);assert.match(page(),/>关注</);
+ const retry=save(typed);edit('讲座草稿');finish();await retry;
+ assert.equal(state.preferences.noticeKeywords,typed);
+ assert.match(page(),/value="讲座草稿"/);assert.doesNotMatch(page(),/磁盘已满|>关注<|<b>"研究生"/);
+ const large=save('题'.repeat(110));finish();await large;assert.equal(state.preferences.noticeKeywords.length,100);
 });
 console.log(`${count} notice checks passed`);

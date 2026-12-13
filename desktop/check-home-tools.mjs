@@ -18,5 +18,5 @@ assert.match(empty,/没有找到/);
 assert.match(homeToolbox({query:'" onfocus="bad'}),/value="&quot; onfocus=&quot;bad"/);
 assert.match(homeToolbox(),/aria-live="polite"/);
 const scene=readFileSync(new URL('./assets/garden/campus-world.mjs',import.meta.url),'utf8');
-assert.match(scene,/data-page="services" data-tab="notices"[^>]*>[\s\S]*?看看告示板/);
+assert.match(scene,/data-page="services" data-tab="notices"[^>]*>[\s\S]*?学校公告/);
 console.log('Home tools: valid routes, aliases, token search, safe empty state and notice shortcut passed');

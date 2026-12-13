@@ -12,16 +12,16 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-BASELINE_VERSION = "beta0.9.14"
+BASELINE_VERSION = "beta0.9.15"
 BASELINE_ELECTRON = "45.1.0"
 BASELINE_DIGESTS = {
-    "arm64": "b812a048668896a4e5ca769cc7f8f8523d586ea73c0d969f6a75be2372fe8ff8",
-    "x64": "bb49bcc4391b2d9c725adf04336000f730ec7b802f6fb42b23615829314e7c37",
+    "arm64": "2bab7257c55777a6a7c736054d35641f5e0915c368489dc71e2a0f5b1d19e416",
+    "x64": "a257e3e9d93503570e303eb0ed3a11d8f126d49bfc98f94559b968bf9ea8bbaa",
 }
 
 
 def baseline_name(arch):
-    return "szuDesktop-0.9.14-mac-%s.dmg" % arch
+    return "szuDesktop-0.9.15-mac-%s.dmg" % arch
 
 
 def cache_key():
@@ -256,7 +256,8 @@ def verify_data(engine, expected, read_credential, write=False):
     for key in ("profile", "courses", "semester", "reminders"):
         if data[key] != original[key]:
             raise AssertionError("Upgrade lost workspace " + key)
-    preferences = {"noticeSource": "auto", "studentLevel": "undergrad", "homeSkin": "pixel", **original["preferences"]}
+    preferences = {"noticeSource": "auto", "studentLevel": "undergrad", "homeSkin": "pixel",
+                   "coursePlan": [], "noticeKeywords": "", **original["preferences"]}
     todos = [{"date": "", "createdAt": 0, "completedAt": 0, "archived": False, **item} for item in original["todos"]]
     if data["preferences"] not in (original["preferences"], preferences) or data["todos"] not in (original["todos"], todos):
         raise AssertionError("Upgrade lost preferences or todos")

@@ -5,6 +5,7 @@
 // 本模块不提供任何写操作按钮。卡号密码不保存：只在登录那一次发给本机服务，换回的
 // token 存在服务端内存里，重启即失效，所以页面登录态也随重启重置。
 import { esc } from './html.mjs';
+import {pixelIcon} from './pixel.mjs';
 
 // 原系统前端地址，「去原系统预约」跳这里。
 export const PIANO_SITE = 'http://192.168.197.131:8080/#/loginPage';
@@ -17,8 +18,8 @@ export function pianoLoginHTML() {
     <input id="piano-card" type="text" autocomplete="off" placeholder="卡号">
     <label class="muted" for="piano-pwd">密码</label>
     <input id="piano-pwd" type="password" autocomplete="off" placeholder="琴房系统密码">
-    <div class="actions"><button data-action="piano-login">登录琴房系统</button></div>
-    <small class="muted">卡号和密码只在这一次登录里使用，不会保存到本机；登录成功后也只在内存里留一个临时凭证。此学院系统目前使用校内 HTTP，请在可信校园网中使用琴房专用密码。</small>
+    <div class="actions"><button class="primary" data-action="piano-login">登录琴房系统</button></div>
+    <small class="muted">本机不会保存卡号和密码，临时凭证仅留在内存。学院系统使用 HTTP，请在可信校园网中使用琴房专用密码。</small>
   </div>`;
 }
 
@@ -48,7 +49,7 @@ export function createPianoUI({ api, toast, render }) {
          <div id="piano-my">${reservations===null?'':pianoMyHTML(reservations)}</div>
          <small class="muted">查询结果仅供参考；预约、取消、开门请到原系统页面操作，并以那里为准。</small>`
       : pianoLoginHTML();
-    return `<section class="card span"><div class="card-head"><h2>学院琴房 · 只读查询</h2></div><p class="muted">与社区共享琴房分开，需要该学院系统授予的账号权限。</p>${body}</section>`;
+    return `<section class="card span"><div class="card-head"><h2 class="icon-heading">${pixelIcon('i-key','heading-icon')}学院琴房</h2><span class="badge" data-tone="info">只读查询</span></div><p class="muted">与社区共享琴房分开，需要该学院系统授予的账号权限。</p>${body}</section>`;
   }
   function roomContent(){return rooms===null?'':pianoRoomsHTML(rooms)+`<div class="actions"><button data-action="piano-prev" ${page<=1?'disabled':''}>上一页</button><span>第 ${page} 页 · 共 ${count} 间</span><button data-action="piano-next" ${page*20>=count?'disabled':''}>下一页</button></div>`}
   function reset(){generation++;rooms=null;reservations=null;page=1;count=0}

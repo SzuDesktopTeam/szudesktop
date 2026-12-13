@@ -1,0 +1,142 @@
+/* Campus queries share the same labels, reading rhythm and actions. */
+body[data-page=services] main > .card + .card {margin-top:18px}
+body[data-page=services] .card {overflow-wrap:anywhere}
+body[data-page=services] .card :is(h2,h3) {color:var(--world-ink);font:650 18px/1.45 var(--body)}
+body[data-page=services] .card > h2:first-child {font-size:20px}
+body[data-page=services] .card-head {margin-bottom:16px;padding-bottom:14px}
+body[data-page=services] .card-head .heading-icon {width:26px;height:26px;flex-basis:26px}
+body[data-page=services] .card-head .badge {background:var(--world-soft);color:var(--world-accent)}
+body[data-page=services] .card-head + p:not(.notice) {color:var(--world-muted);font-size:14px;line-height:1.7}
+body[data-page=services] .card label {font:600 14px/1.5 var(--body);color:var(--world-muted);margin:0 0 6px}
+body[data-page=services] .card :is(select,input:not([type=checkbox])) {min-height:42px;padding:8px 12px;font-size:14px;box-shadow:none}
+body[data-page=services] .card :is(input,select):hover {border-color:var(--world-wood)}
+body[data-page=services] .card :is(.notice,.empty) {font-size:14px;line-height:1.75;padding:12px 15px}
+body[data-page=services] .card :is(.notice.error,.notice.ok) {background:var(--tint)}
+body[data-page=services] .card .empty {margin:16px 0;background:var(--world-desk);color:var(--world-muted);border:0;border-radius:10px}
+body[data-page=services] .card :is(.actions,.grid)>* {min-width:0;max-width:100%}
+body[data-page=services] .card small {line-height:1.7}
+body[data-page=services] .card summary {color:var(--world-accent);font-weight:600}
+body[data-page=services] .card summary::marker {font-size:.8em}
+
+/* The space board leads with the official booking handoff. */
+body[data-page=services] .space-board {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}
+body[data-page=services] .space-board:has(details[open],.campus-reminders,.venue-group) {align-items:start}
+body[data-page=services] #venue-rules-panel .rule-topics {display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+body[data-page=services] .rule-topics li {display:flex;align-items:center;gap:7px;color:var(--world-muted);font-size:14px;padding:7px 11px;background:var(--world-desk);border-radius:8px}
+body[data-page=services] .space-board .campus-booking {margin:0}
+body[data-page=services] #booking-panel {
+ grid-column:1/-1;background:linear-gradient(105deg,var(--world-paper) 12%,var(--world-soft))
+}
+body[data-page=services] #booking-panel:has(.venue-query) {background:var(--world-paper)}
+body[data-page=services] .venue-query {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(168px,1fr) auto;gap:14px;align-items:end;margin:16px 0 0}
+body[data-page=services] .venue-query button {min-height:42px;padding-inline:22px}
+body[data-page=services] .venue-query [data-action=booking-query]:enabled {background:var(--world-accent);color:white}
+body[data-page=services] .venue-query [data-action=booking-query]:enabled:hover {background:var(--world-accent-hi)}
+body[data-page=services] .booking-slots {grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr));gap:10px}
+body[data-page=services] .booking-slot {
+ border:1px solid var(--world-line);background:var(--world-desk);color:var(--world-muted);border-radius:12px;
+ font:500 14px/1.45 var(--body);font-variant-numeric:tabular-nums;padding:10px 5px;min-width:0
+}
+body[data-page=services] .booking-slot small {color:inherit;font-size:13px}
+body[data-page=services] .booking-slot[data-tone=success] {background:var(--world-soft);color:var(--world-accent)}
+body[data-page=services] .booking-slot[data-tone=warning] {background:var(--tint);color:var(--tone)}
+body[data-page=services] button.booking-slot:enabled:hover {border-color:var(--world-accent)}
+body[data-page=services] .booking-slot[aria-pressed=true] {background:var(--world-accent);color:white;border-color:var(--world-accent)}
+body[data-page=services] .booking-slots .empty {grid-column:1/-1}
+body[data-page=services] #sport-results h3 {margin-top:16px}
+body[data-page=services] #sport-results .grid.three {align-items:end}
+body[data-page=services] #sport-results label:has(#sport-agree) {display:flex;align-items:center;gap:6px;min-height:42px;margin:0}
+body[data-page=services] .campus-booking details,body[data-page=services] #electricity-panel details {
+ padding:12px 15px;margin:16px 0 0;background:var(--world-desk);border:1px solid var(--world-line);border-radius:11px
+}
+body[data-page=services] #campus-reminder-form {grid-template-columns:repeat(auto-fit,minmax(min(207px,100%),1fr));gap:14px;margin-top:14px}
+body[data-page=services] #campus-reminder-form button {align-self:end}
+body[data-page=services] .campus-reminders li {border-color:var(--world-line);flex-wrap:wrap;gap:8px}
+body[data-page=services] .campus-reminders .actions {margin:0}
+body[data-page=services] #venue-rules-panel pre {white-space:pre-wrap;font-family:var(--body);max-height:22em;overflow:auto}
+body[data-page=services] .venue-rules {list-style:none;margin:10px 0 0;padding:0}
+body[data-page=services] .venue-rules li {padding:10px 0;border-top:1px solid var(--world-line)}
+body[data-page=services] .venue-rules small {display:block}
+body[data-page=services] .venue-rules p {margin:6px 0 0}
+
+/* Announcements keep source and keyword filters together above their results. */
+body[data-page=services] .bulletin-filters {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px 20px;
+ background:var(--world-desk);padding:16px;border-radius:12px
+}
+body[data-page=services] .bulletin-filters .actions {margin:0;align-items:end}
+body[data-page=services] .bulletin-filters .notice-source {flex:1 1 164px}
+body[data-page=services] .bulletin-filters .notice-source:has(#notice-search-scope) {flex:0 1 168px}
+body[data-page=services] .bulletin-filters :is(button,a) {min-height:42px}
+body[data-page=services] .bulletin-filters .bulletin-search:has(#notice-search-scope) {grid-column:1/-1}
+body[data-page=services] .campus-feed {margin-bottom:0}
+body[data-page=services] .notice-watch {margin:8px 0 0}
+body[data-page=services] #notice-watch-form {align-items:end}
+body[data-page=services] .notice-first-choice p {margin:4px 0 0}
+body[data-page=services] #campus-feed-content>p.notice:not([data-tone],.error) {background:none;color:var(--world-muted);font-size:13px;padding:0;margin:10px 0}
+body[data-page=services] .campus-notices {margin:12px 0;border-top:1px solid var(--world-line)}
+body[data-page=services] .campus-notices li {padding:11px 0}
+body[data-page=services] .campus-notices time {color:var(--world-muted);font-variant-numeric:tabular-nums}
+body[data-page=services] .campus-notices .notice-body,body[data-page=services] .library-copies {
+ border:0;background:var(--world-desk);padding:14px 16px;margin:0 0 6px;border-radius:10px
+}
+body[data-page=services] .notice-actions,body[data-page=services] .card .library-list .actions {gap:6px}
+body[data-page=services] .card :is(.notice-todo,.library-copies-btn,[data-action=library-copy]) {color:var(--world-accent);background:var(--world-soft);margin:0}
+body[data-page=services] .card :is(.notice-todo,.library-copies-btn,[data-action=library-copy]):hover {border-color:var(--world-accent)}
+
+/* Book details and copy slips read across, with long call numbers wrapping in place. */
+body[data-page=services] .library-search {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+body[data-page=services] .library-search button {min-height:42px;padding-inline:22px}
+body[data-page=services] #library-panel .library-list>li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0}
+body[data-page=services] #library-panel .library-book b {font-size:16px;line-height:1.55;color:var(--world-ink)}
+body[data-page=services] .library-list .actions {margin:0}
+body[data-page=services] .library-copies {grid-column:1/-1}
+body[data-page=services] .copy-list li {align-items:center;padding:8px 0}
+body[data-page=services] .copy-loc {flex:1 1 160px}
+body[data-page=services] .copy-call {font:600 14px/1.45 var(--body);font-variant-numeric:tabular-nums}
+body[data-page=services] .library-pages {justify-content:center}
+body[data-page=services] .library-resources {border:0;margin-top:20px;background:var(--world-desk);padding:20px;border-radius:13px}
+body[data-page=services] .library-resources h3 {font-size:17px}
+body[data-page=services] .library-resources .actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+body[data-page=services] .library-resources a.button {gap:10px;justify-content:flex-start;padding:12px 16px;background:var(--world-paper);border-color:var(--world-line);font-size:14px}
+body[data-page=services] .library-resources a.button .item-icon {width:21px;height:21px}
+body[data-page=services] .library-resources a:hover {border-color:var(--world-accent)}
+
+/* Utility forms and campus links. */
+body[data-page=services] #electricity-panel details .actions {margin:0}
+body[data-page=services] .entry-address {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+body[data-page=services] .entry-address button {min-height:42px}
+body[data-page=services] #electricity-panel > .muted {margin-top:16px}
+body[data-page=services] #electricity-panel [aria-label="电量查询结果"] {border:1px solid var(--world-line);border-radius:12px;background:var(--world-soft)}
+body[data-page=services] .piano-login {display:grid;grid-template-columns:1fr 1fr auto;gap:0 12px;margin-top:16px}
+body[data-page=services] .piano-login input {grid-row:2}
+body[data-page=services] .piano-login .actions {grid-area:2/3;margin:0}
+body[data-page=services] .piano-login small {grid-column:1/-1;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--world-desk)}
+body[data-page=services] .service-group h2 {border:0;padding:0;margin-bottom:12px;font-size:17px}
+body[data-page=services] .service {background:var(--world-desk);border-color:var(--world-line);border-radius:12px;box-shadow:none;padding:14px 14px 14px 56px}
+body[data-page=services] .service :is(.arrow,small) {color:var(--world-muted)}
+body[data-page=services] .service strong {color:var(--world-ink);font:600 16px/1.45 var(--body);margin-bottom:3px}
+body[data-page=services] .service-fruit {left:16px;top:16px}
+body[data-page=services] .service:hover {background:var(--world-soft);border-color:var(--world-accent)}
+body[data-page=services] .campus-phones {list-style:none;margin:16px 0;padding:0}
+body[data-page=services] .campus-phones li {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--world-line)}
+body[data-page=services] .campus-phones a {color:var(--world-accent)}
+
+@media(max-width:920px) {
+ body[data-page=services] .space-board {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px) {
+ body[data-page=services] .entry-address,body[data-page=services] .venue-query,body[data-page=services] .library-resources .actions {grid-template-columns:minmax(0,1fr)}
+ body[data-page=services] .piano-login {display:block}
+ body[data-page=services] .piano-login :is(label,small,.actions) {display:block;margin-top:14px}
+ body[data-page=services] #library-panel .library-list>li {grid-template-columns:minmax(0,1fr)}
+ body[data-page=services] .bulletin-filters {padding:12px}
+ body[data-page=services] .bulletin-filters .notice-source {flex-basis:100%}
+ body[data-page=services] .bulletin-filters .bulletin-search .notice-source:first-child {flex-basis:120px}
+ body[data-page=services] .bulletin-search:has(#notice-search-scope) .notice-source:first-child {flex-basis:100%}
+ body[data-page=services] .campus-phones li {grid-template-columns:minmax(0,1fr) auto}
+ body[data-page=services] .campus-phones li span {grid-column:1/-1}
+ body[data-page=services] .card-head {gap:8px}
+ body[data-page=services] .card .card-head h2 {font-size:18px}
+ body[data-page=services] .booking-slots {gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

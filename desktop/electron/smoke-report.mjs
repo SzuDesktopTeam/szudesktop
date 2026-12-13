@@ -10,6 +10,8 @@ import path from 'node:path';
 import {redactToken} from './listen-url.mjs';
 
 export const SMOKE_ERROR_LIMIT=10;
+// 仅 Rosetta 转译运行的 x64 安装测试设置倍率。正常启动和资源采样窗口不放大。
+export const SMOKE_WAIT_SCALE=Math.max(1,Number(process.env.SZU_SMOKE_WAIT_SCALE)||1);
 export function smokeMode(env){
   const report=env.SZU_SMOKE_REPORT;
   const enabled=Boolean(report&&path.isAbsolute(report)&&env.SZUNET_CONFIG_DIR&&path.isAbsolute(env.SZUNET_CONFIG_DIR));
@@ -234,7 +236,7 @@ process.exit(0)},1000);`,{eval:true,workerData:{beat,report,stageFile}});
     }
     if(!rendered)throw Error('安装版主界面或隔离接口没有就绪');
     mark('uiReady');
-    const response=await fetch(handle.baseUrl+'/api/health',{signal:AbortSignal.timeout(5000)});
+    const response=await fetch(handle.baseUrl+'/api/health',{signal:AbortSignal.timeout(5000*SMOKE_WAIT_SCALE)});
     if(!response.ok)throw Error('安装版引擎健康检查失败');
     const status=await response.json();
     const {checkPetRuntime}=await import('./smoke-pet.mjs');

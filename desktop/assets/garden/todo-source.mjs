@@ -3,7 +3,7 @@ export function normalizeTodoSource(value){
  if(!value||typeof value!=='object'||Array.isArray(value))return undefined;
  const title=typeof value.title==='string'?Array.from(value.title.trim()).slice(0,200).join(''):'';
  if(value.type==='note'&&typeof value.noteId==='string'&&value.noteId.trim()){
-  return {type:'note',noteId:value.noteId,title:title||'未命名笔记'};
+  return {type:'note',noteId:value.noteId,title:title||'未命名笔记',...(typeof value.quote==='string'&&value.quote?{quote:value.quote.slice(0,120),...(Number.isSafeInteger(value.offset)&&value.offset>=0?{offset:value.offset}:{})}:{})};
  }
  if(value.type==='notice'&&typeof value.url==='string'){
   try{

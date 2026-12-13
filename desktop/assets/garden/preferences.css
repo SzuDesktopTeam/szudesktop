@@ -1,0 +1,109 @@
+/* The four scenery thumbnails are stills of the same scenes rendered on Home. */
+body[data-page=settings] :is(.settings-layout,.desktop-options,.desktop-options+.card) {min-width:0;overflow-wrap:anywhere}
+body[data-page=settings] .card>h2:first-child {
+ margin:0 0 15px;padding:0 0 12px;border-color:var(--world-line);color:var(--world-ink);
+ font:650 20px/1.4 var(--body);
+}
+body[data-page=settings] .card :is(label,p) {font-size:14px;line-height:1.7}
+body[data-page=settings] .card small {display:block;color:var(--world-muted)}
+body[data-page=settings] .card :is(a:not(.button),summary) {color:var(--world-accent)}
+body[data-page=settings] .card summary {font:600 14px/1.6 var(--body)}
+body[data-page=settings] .card :is(input,select):not([type=checkbox],[type=range]):hover {border-color:var(--world-accent)}
+body[data-page=settings] .settings-layout:has(.settings-scenery) {align-items:stretch}
+body[data-page=settings] .settings-scenery .home-skin-picker {margin:8px 0 0}
+body[data-page=settings] .settings-scenery summary {padding:0;border:0;min-height:26px;margin:0 0 10px;color:var(--world-muted)}
+body[data-page=settings] .settings-scenery>p {margin-bottom:10px}
+body[data-page=settings] .skin-current strong {font:600 14px/1.5 var(--body);color:var(--world-accent)}
+body[data-page=settings] :is(.skin-current .skin-swatch,.skin-heading) {display:none}
+body[data-page=settings] .skin-choices {gap:13px}
+body[data-page=settings] .skin-choices button {
+ position:relative;display:block;min-width:0;padding:0;overflow:hidden;border-radius:13px;
+ border:1px solid var(--world-line);background:var(--world-paper);box-shadow:none;
+}
+body[data-page=settings] .skin-choices .skin-swatch {
+ display:block;width:100%;height:clamp(85px,7.5vw,105px);border:none;border-radius:0;box-shadow:none;
+ background-position:center;background-size:cover;
+}
+body[data-page=settings] .skin-swatch-pixel {background-image:url(campus.png)}
+body[data-page=settings] .skin-swatch-lake {background-image:url(scene-lake.png)}
+body[data-page=settings] .skin-swatch-bookshop {background-image:url(scene-bookshop.png)}
+body[data-page=settings] .skin-swatch-terrace {background-image:url(scene-terrace.png)}
+body[data-page=settings] .skin-choices button>span:last-child {display:block;padding:9px 13px 10px}
+body[data-page=settings] .skin-choices strong {font:650 15px/1.4 var(--body);color:var(--world-ink)}
+body[data-page=settings] .skin-choices button:hover {border-color:var(--world-accent);background:var(--world-desk)}
+body[data-page=settings] .skin-choices button[aria-pressed=true] {background:var(--world-soft);border-color:var(--world-accent);box-shadow:0 0 0 1px var(--world-accent)}
+body[data-page=settings] .skin-choices button[aria-pressed=true]::after {
+ content:"";position:absolute;top:9px;right:9px;width:23px;height:23px;border:2px solid #fff;border-radius:50%;
+ background:var(--world-accent);box-shadow:0 1px 4px #132c2550;
+}
+body[data-page=settings] .skin-choices button[aria-pressed=true]::before {
+ content:"";position:absolute;z-index:1;top:16px;right:15px;width:11px;height:6px;
+ border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+body[data-page=settings] #profile-form small {margin:7px 0 0}
+body[data-page=settings] #profile-form .actions label {display:flex;flex-direction:row-reverse;justify-content:space-between;width:100%;padding:7px 0;cursor:pointer}
+body[data-page=settings] #profile-form .primary {min-width:108px}
+
+/* The app's desktop preferences save immediately. Keep their native checkbox semantics. */
+body[data-page=settings] .desktop-options {margin:0}
+body[data-page=settings] .setting-row {margin:0;gap:18px;padding:13px 0;border-color:var(--world-line);border-bottom-style:solid}
+body[data-page=settings] .setting-row:first-child {padding-top:0}
+body[data-page=settings] .setting-row:last-child {padding-bottom:0;border:none}
+body[data-page=settings] .setting-row strong {color:var(--world-ink)}
+body[data-page=settings] .setting-row small {margin-top:3px}
+body[data-page=settings] #desktop-options-status:empty {display:none}
+body[data-page=settings] :is(.setting-row,#profile-form) input[type=checkbox] {
+ appearance:none;display:grid;align-items:center;justify-items:start;flex:none;
+ width:40px;height:23px;padding:2px;margin:0;border:0;border-radius:20px;
+ background:color-mix(in srgb,var(--world-muted) 56%,var(--world-paper));cursor:pointer;
+}
+body[data-page=settings] :is(.setting-row,#profile-form) input[type=checkbox]::before {
+ content:"";display:block;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #0b341d42;
+}
+body[data-page=settings] :is(.setting-row,#profile-form) input:checked {background:var(--world-accent);justify-items:end}
+body[data-page=settings] .setting-row input:disabled {opacity:.55;cursor:not-allowed}
+body[data-page=settings] .desktop-options+.card>h2 {
+ background:linear-gradient(90deg,var(--world-soft) 15%,transparent 75%),url(courtyard.png) center 13%/cover;
+ padding:22px 16px;min-height:123px;border:0;border-radius:12px;
+}
+body[data-page=settings] #pet-scale {padding:0;margin:9px 0;accent-color:var(--world-accent);box-shadow:none;cursor:pointer}
+body[data-page=settings] #pet-scale-value {font:650 19px/1.5 var(--body);font-variant-numeric:tabular-nums;color:var(--world-accent);text-align:center}
+body[data-page=settings] :is(#pet-scale-value~p,#autostart-state~p) {max-width:52em}
+body[data-page=settings] label[for=import-file] {margin-top:22px;padding-top:18px;border-top:1px solid var(--world-line)}
+body[data-page=settings] #import-file {background:var(--world-desk);border-style:dashed;margin-bottom:8px}
+body[data-page=settings] #import-file::file-selector-button {background:var(--world-paper);border:1px solid var(--world-line);color:var(--world-ink);border-radius:7px;padding:7px 12px;margin-right:12px;cursor:pointer}
+body[data-page=settings] .settings-layout .notice {margin-bottom:0}
+body[data-page=settings] .settings-layout .card details {padding:10px 0 0;margin:14px 0 0;border-color:var(--world-line)}
+body[data-page=settings] .settings-layout>details {margin:0;grid-column:1/-1;padding-block:10px}
+body[data-page=settings] #release-panel .badge {background:var(--world-soft);color:var(--world-accent)}
+body[data-page=settings] #release-channel {width:auto;flex:1;min-width:min(100%,175px)}
+body[data-page=settings] #release-panel [aria-live] {margin:14px 0}
+body[data-page=settings] .feedback-environment {background:var(--world-desk);color:var(--world-ink);border-radius:10px;font-size:13px}
+body[data-page=settings] .feedback-draft+p {margin:10px 0 0}
+body[data-page=settings] .settings-about {background:var(--world-desk);box-shadow:none}
+body[data-page=settings] .settings-about p {margin-bottom:6px}
+body[data-page=settings] .settings-about small {margin-top:9px}
+body[data-page=settings] .settings-about .actions {border-top:1px solid var(--world-line);padding-top:14px}
+
+@media(min-width:901px) {
+ body[data-page=settings] #feedback-panel {grid-column:2;grid-row:1/3}
+ body[data-page=settings] .settings-about {grid-column:1}
+ body[data-page=settings] #main:has(>.desktop-options) {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:20px;align-items:start}
+ body[data-page=settings] #main:has(>.desktop-options)>:not(.card) {grid-column:1/-1}
+}
+@media(max-width:900px) {
+ body[data-page=settings] .settings-layout {grid-template-columns:minmax(0,1fr)}
+ body[data-page=settings] .desktop-options {margin-bottom:18px}
+ body[data-page=settings] .skin-choices .skin-swatch {height:clamp(80px,19vw,144px)}
+}
+@media(max-width:480px) {
+ body[data-page=settings] .skin-choices {gap:9px}
+ body[data-page=settings] .skin-choices button>span:last-child {padding:8px}
+ body[data-page=settings] .skin-choices small {font-size:12px}
+ body[data-page=settings] .settings-layout {gap:14px}
+ body[data-page=settings] .settings-layout>.card {padding:14px}
+}
+@media(forced-colors:active) {
+ body[data-page=settings] :is(.setting-row,#profile-form) input[type=checkbox] {appearance:auto;width:22px}
+ body[data-page=settings] :is(.setting-row,#profile-form) input[type=checkbox]::before {display:none}
+}
